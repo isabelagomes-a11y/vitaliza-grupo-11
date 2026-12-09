@@ -1,6 +1,10 @@
-"""Gera e executa notebooks/eda.ipynb (EDA da semana 5).
+"""Gera e executa notebooks/leitura_saida_semana5.ipynb: a EDA da semana 5, centrada na saída.
 
-Rodar a partir da raiz do repositório:  .venv/bin/python src/build_eda.py
+Guardada porque o relatório e o mini deck da semana 5 (src/entrega/) leem os números e os gráficos dela.
+A exploração da entrega final é src/build_eda.py (base de 30/09, sem saída). Estas análises de saída e
+da campanha voltam na frente D, como leitura dos segmentos.
+
+Rodar a partir da raiz do repositório:  .venv/bin/python src/build_leitura_saida_semana5.py
 Saídas: gráficos SVG e numeros.json em saidas/graficos/.
 """
 import os
@@ -279,5 +283,5 @@ print("ok:", sorted(p.name for p in G.glob("*.svg")))
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
 NotebookClient(nb, timeout=1800, kernel_name=os.environ.get("VITALIZA_KERNEL", "python3"), resources={"metadata": {"path": "notebooks"}}).execute()
-nbf.write(nb, "notebooks/eda.ipynb")
+nbf.write(nb, "notebooks/leitura_saida_semana5.ipynb")
 print("notebook ok")
