@@ -37,6 +37,7 @@ code("""
 import json, sys, warnings
 from pathlib import Path
 warnings.filterwarnings("ignore")
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 sys.path.insert(0, str(Path.cwd().parent / "src"))
 import numpy as np, pandas as pd
 import matplotlib, matplotlib.pyplot as plt
@@ -52,7 +53,7 @@ N = {}  # números citados no texto e no docs/exploracao.md
 TXT, TXT2, GRADE, EIXO = "#191919", "#666666", "#e6e6e6", "#bdbdbd"
 S1, S2, CTX = "#257de0", "#f47230", "#b5b5b5"   # série única / anual / vazio-contexto
 PLANO = {"mensal": S1, "anual": S2}
-plt.rcParams.update({"font.family": ["Arial", "Helvetica", "DejaVu Sans"], "font.size": 9, "text.color": TXT,
+plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": 9, "text.color": TXT,
     "axes.edgecolor": EIXO, "axes.labelcolor": TXT2, "xtick.color": TXT2, "ytick.color": TXT2,
     "axes.titlesize": 9.5, "axes.titleweight": "bold", "axes.titlelocation": "left",
     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRADE,
