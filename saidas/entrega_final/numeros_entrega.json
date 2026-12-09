@@ -1371,6 +1371,344 @@
    "diferenca": "0.0"
   }
  ],
+ "perfil": {
+  "modalidade principal · corrida": {
+   "base": 36.44682437470345,
+   "Rua · constante": 63.537263626251395,
+   "Vídeo · constante": 0.04296455424274973,
+   "Chegando": 42.792792792792795,
+   "Rua · quase parou": 62.62488646684832,
+   "Sem treino no trimestre": 0.0
+  },
+  "modalidade principal · funcional/hiit": {
+   "base": 25.249101877584216,
+   "Rua · constante": 0.0,
+   "Vídeo · constante": 67.54027926960258,
+   "Chegando": 20.12012012012012,
+   "Rua · quase parou": 2.043596730245232,
+   "Sem treino no trimestre": 0.0
+  },
+  "modalidade principal · caminhada": {
+   "base": 11.495966921981971,
+   "Rua · constante": 18.798665183537263,
+   "Vídeo · constante": 1.288936627282492,
+   "Chegando": 13.73873873873874,
+   "Rua · quase parou": 19.30063578564941,
+   "Sem treino no trimestre": 0.0
+  },
+  "modalidade principal · forca": {
+   "base": 10.63512505930997,
+   "Rua · constante": 0.0,
+   "Vídeo · constante": 26.766917293233085,
+   "Chegando": 10.735735735735735,
+   "Rua · quase parou": 1.6802906448683013,
+   "Sem treino no trimestre": 0.0
+  },
+  "modalidade principal · pedal": {
+   "base": 9.259133735511421,
+   "Rua · constante": 17.66407119021135,
+   "Vídeo · constante": 0.0,
+   "Chegando": 10.135135135135135,
+   "Rua · quase parou": 13.71480472297911,
+   "Sem treino no trimestre": 0.0
+  },
+  "modalidade principal · não informado": {
+   "base": 4.995594116450891,
+   "Rua · constante": 0.0,
+   "Vídeo · constante": 0.0,
+   "Chegando": 0.0,
+   "Rua · quase parou": 0.0,
+   "Sem treino no trimestre": 100.0
+  },
+  "modalidade principal · yoga": {
+   "base": 1.9182539144580764,
+   "Rua · constante": 0.0,
+   "Vídeo · constante": 4.360902255639098,
+   "Chegando": 2.4774774774774775,
+   "Rua · quase parou": 0.6357856494096277,
+   "Sem treino no trimestre": 0.0
+  },
+  "horário principal · noite": {
+   "base": 46.214329288958176,
+   "Rua · constante": 51.52391546162403,
+   "Vídeo · constante": 50.33297529538131,
+   "Chegando": 48.23573573573574,
+   "Rua · quase parou": 39.69118982742961,
+   "Sem treino no trimestre": 0.0
+  },
+  "horário principal · manhã": {
+   "base": 45.1569172371721,
+   "Rua · constante": 44.53837597330367,
+   "Vídeo · constante": 46.12244897959184,
+   "Chegando": 47.52252252252252,
+   "Rua · quase parou": 56.630336058128975,
+   "Sem treino no trimestre": 0.0
+  },
+  "horário principal · não informado": {
+   "base": 4.995594116450891,
+   "Rua · constante": 0.0,
+   "Vídeo · constante": 0.0,
+   "Chegando": 0.0,
+   "Rua · quase parou": 0.0,
+   "Sem treino no trimestre": 100.0
+  },
+  "horário principal · tarde": {
+   "base": 3.6331593574188306,
+   "Rua · constante": 3.9377085650723025,
+   "Vídeo · constante": 3.544575725026853,
+   "Chegando": 4.241741741741742,
+   "Rua · quase parou": 3.6784741144414173,
+   "Sem treino no trimestre": 0.0
+  },
+  "objetivo declarado · vazio": {
+   "base": 30.102352063986988,
+   "Rua · constante": 29.03225806451613,
+   "Vídeo · constante": 30.784103114930183,
+   "Chegando": 30.96846846846847,
+   "Rua · quase parou": 30.65395095367847,
+   "Sem treino no trimestre": 27.54409769335143
+  },
+  "objetivo declarado · saude": {
+   "base": 20.5720870331458,
+   "Rua · constante": 21.0678531701891,
+   "Vídeo · constante": 24.339419978517725,
+   "Chegando": 17.942942942942945,
+   "Rua · quase parou": 16.25794732061762,
+   "Sem treino no trimestre": 16.14654002713704
+  },
+  "objetivo declarado · evento_com_data": {
+   "base": 16.44411306175015,
+   "Rua · constante": 16.57397107897664,
+   "Vídeo · constante": 11.600429645542427,
+   "Chegando": 19.106606606606608,
+   "Rua · quase parou": 21.25340599455041,
+   "Sem treino no trimestre": 22.25237449118046
+  },
+  "objetivo declarado · social": {
+   "base": 10.702907883142412,
+   "Rua · constante": 10.923248053392658,
+   "Vídeo · constante": 11.364124597207304,
+   "Chegando": 10.285285285285285,
+   "Rua · quase parou": 9.71843778383288,
+   "Sem treino no trimestre": 9.633649932157395
+  },
+  "objetivo declarado · outro": {
+   "base": 8.771097403917848,
+   "Rua · constante": 7.230255839822025,
+   "Vídeo · constante": 12.481203007518797,
+   "Chegando": 6.906906906906906,
+   "Rua · quase parou": 6.630336058128973,
+   "Sem treino no trimestre": 7.869742198100408
+  },
+  "objetivo declarado · estetica": {
+   "base": 7.639124245916085,
+   "Rua · constante": 6.696329254727475,
+   "Vídeo · constante": 6.981740064446831,
+   "Chegando": 10.135135135135135,
+   "Rua · quase parou": 7.129881925522252,
+   "Sem treino no trimestre": 10.040705563093622
+  },
+  "objetivo declarado · performance": {
+   "base": 5.768318308140717,
+   "Rua · constante": 8.476084538375973,
+   "Vídeo · constante": 2.4489795918367347,
+   "Chegando": 4.654654654654655,
+   "Rua · quase parou": 8.35603996366939,
+   "Sem treino no trimestre": 6.512890094979647
+  },
+  "nível declarado · intermediario": {
+   "base": 40.31722361553582,
+   "Rua · constante": 40.95661846496107,
+   "Vídeo · constante": 37.336197636949514,
+   "Chegando": 40.54054054054054,
+   "Rua · quase parou": 44.550408719346045,
+   "Sem treino no trimestre": 41.7910447761194
+  },
+  "nível declarado · iniciante": {
+   "base": 36.16891479699044,
+   "Rua · constante": 33.39265850945495,
+   "Vídeo · constante": 38.34586466165413,
+   "Chegando": 37.27477477477478,
+   "Rua · quase parou": 34.78655767484105,
+   "Sem treino no trimestre": 39.48439620081411
+  },
+  "nível declarado · avancado": {
+   "base": 16.539009015115568,
+   "Rua · constante": 18.46496106785317,
+   "Vídeo · constante": 17.09989258861439,
+   "Chegando": 15.915915915915916,
+   "Rua · quase parou": 13.306085376930064,
+   "Sem treino no trimestre": 13.161465400271371
+  },
+  "nível declarado · não informado": {
+   "base": 6.974852572358165,
+   "Rua · constante": 7.185761957730811,
+   "Vídeo · constante": 7.218045112781955,
+   "Chegando": 6.268768768768769,
+   "Rua · quase parou": 7.3569482288828345,
+   "Sem treino no trimestre": 5.563093622795115
+  },
+  "aquisição · organico": {
+   "base": 31.410560563953094,
+   "Rua · constante": 31.968854282536153,
+   "Vídeo · constante": 32.244897959183675,
+   "Chegando": 28.07807807807808,
+   "Rua · quase parou": 33.015440508628515,
+   "Sem treino no trimestre": 29.986431478968793
+  },
+  "aquisição · influenciador": {
+   "base": 16.911814546193995,
+   "Rua · constante": 15.32814238042269,
+   "Vídeo · constante": 14.865735767991406,
+   "Chegando": 27.402402402402405,
+   "Rua · quase parou": 12.26158038147139,
+   "Sem treino no trimestre": 15.468113975576662
+  },
+  "aquisição · meta_ads": {
+   "base": 16.437334779366907,
+   "Rua · constante": 16.307007786429367,
+   "Vídeo · constante": 16.476906552094523,
+   "Chegando": 14.339339339339338,
+   "Rua · quase parou": 18.84650317892825,
+   "Sem treino no trimestre": 17.367706919945725
+  },
+  "aquisição · indicacao": {
+   "base": 15.102013149867824,
+   "Rua · constante": 15.92880978865406,
+   "Vídeo · constante": 15.40279269602578,
+   "Chegando": 13.175675675675674,
+   "Rua · quase parou": 15.168029064486829,
+   "Sem treino no trimestre": 14.925373134328357
+  },
+  "aquisição · google_ads": {
+   "base": 10.38432861112994,
+   "Rua · constante": 10.812013348164626,
+   "Vídeo · constante": 10.225563909774436,
+   "Chegando": 8.295795795795796,
+   "Rua · quase parou": 11.53496821071753,
+   "Sem treino no trimestre": 12.890094979647218
+  },
+  "aquisição · parceria_corporativa": {
+   "base": 9.75394834948824,
+   "Rua · constante": 9.655172413793103,
+   "Vídeo · constante": 10.784103114930183,
+   "Chegando": 8.708708708708707,
+   "Rua · quase parou": 9.173478655767484,
+   "Sem treino no trimestre": 9.362279511533243
+  },
+  "relógio · nenhum": {
+   "base": 61.804378770419575,
+   "Rua · constante": 62.02447163515017,
+   "Vídeo · constante": 62.255639097744364,
+   "Chegando": 60.96096096096096,
+   "Rua · quase parou": 60.89918256130791,
+   "Sem treino no trimestre": 63.36499321573948
+  },
+  "relógio · garmin": {
+   "base": 19.50789669897648,
+   "Rua · constante": 17.70856507230256,
+   "Vídeo · constante": 19.69924812030075,
+   "Chegando": 19.78228228228228,
+   "Rua · quase parou": 21.98001816530427,
+   "Sem treino no trimestre": 20.8955223880597
+  },
+  "relógio · apple_watch": {
+   "base": 18.687724530603944,
+   "Rua · constante": 20.266963292547274,
+   "Vídeo · constante": 18.045112781954884,
+   "Chegando": 19.256756756756758,
+   "Rua · quase parou": 17.120799273387828,
+   "Sem treino no trimestre": 15.739484396200815
+  },
+  "cobrança · app_store": {
+   "base": 36.56883345760185,
+   "Rua · constante": 39.332591768631815,
+   "Vídeo · constante": 36.004296455424274,
+   "Chegando": 35.92342342342342,
+   "Rua · quase parou": 34.10535876475931,
+   "Sem treino no trimestre": 32.971506105834465
+  },
+  "cobrança · google_play": {
+   "base": 33.647393750423646,
+   "Rua · constante": 32.146829810901004,
+   "Vídeo · constante": 33.963480128893664,
+   "Chegando": 33.52102102102102,
+   "Rua · quase parou": 35.195277020890096,
+   "Sem treino no trimestre": 36.63500678426052
+  },
+  "cobrança · web_cartao": {
+   "base": 20.294177455432795,
+   "Rua · constante": 19.199110122358178,
+   "Vídeo · constante": 19.957035445757253,
+   "Chegando": 21.246246246246248,
+   "Rua · quase parou": 21.207992733878292,
+   "Sem treino no trimestre": 22.930800542740844
+  },
+  "cobrança · web_pix": {
+   "base": 9.48959533654172,
+   "Rua · constante": 9.32146829810901,
+   "Vídeo · constante": 10.075187969924812,
+   "Chegando": 9.30930930930931,
+   "Rua · quase parou": 9.491371480472298,
+   "Sem treino no trimestre": 7.462686567164178
+  },
+  "região · Sudeste": {
+   "base": 67.66081474954247,
+   "Rua · constante": 67.31924360400446,
+   "Vídeo · constante": 68.05585392051557,
+   "Chegando": 69.48198198198197,
+   "Rua · quase parou": 66.16712079927338,
+   "Sem treino no trimestre": 65.12890094979647
+  },
+  "região · Sul": {
+   "base": 15.366366162814343,
+   "Rua · constante": 15.350389321468297,
+   "Vídeo · constante": 15.166487647690655,
+   "Chegando": 15.090090090090092,
+   "Rua · quase parou": 15.803814713896458,
+   "Sem treino no trimestre": 16.417910447761194
+  },
+  "região · Nordeste": {
+   "base": 8.79143225106758,
+   "Rua · constante": 9.14349276974416,
+   "Vídeo · constante": 8.571428571428571,
+   "Chegando": 8.183183183183184,
+   "Rua · quase parou": 9.037238873751136,
+   "Sem treino no trimestre": 9.49796472184532
+  },
+  "região · Centro-Oeste": {
+   "base": 8.181386836575612,
+   "Rua · constante": 8.186874304783093,
+   "Vídeo · constante": 8.206229860365198,
+   "Chegando": 7.244744744744745,
+   "Rua · quase parou": 8.991825613079019,
+   "Sem treino no trimestre": 8.955223880597014
+  },
+  "sexo · F": {
+   "base": 49.80681895207754,
+   "Rua · constante": 50.54505005561736,
+   "Vídeo · constante": 48.95810955961332,
+   "Chegando": 50.37537537537538,
+   "Rua · quase parou": 49.50045413260672,
+   "Sem treino no trimestre": 49.525101763907735
+  },
+  "sexo · M": {
+   "base": 45.448383379651595,
+   "Rua · constante": 44.58286985539488,
+   "Vídeo · constante": 46.40171858216971,
+   "Chegando": 44.969969969969966,
+   "Rua · quase parou": 45.776566757493185,
+   "Sem treino no trimestre": 45.45454545454545
+  },
+  "sexo · não informado": {
+   "base": 4.74479766827086,
+   "Rua · constante": 4.872080088987764,
+   "Vídeo · constante": 4.640171858216971,
+   "Chegando": 4.654654654654655,
+   "Rua · quase parou": 4.72297910990009,
+   "Sem treino no trimestre": 5.020352781546811
+  }
+ },
  "conferencias": [
   {
    "conferencia": "assinantes de 30/09 = soma dos segmentos",

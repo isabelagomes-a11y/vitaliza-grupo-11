@@ -25,6 +25,7 @@ PERSONA = {"Rua · constante": "Quem corre com rotina", "Vídeo · constante": "
            "Chegando": "Quem está chegando", "Rua · quase parou": "Quem corria e desacelerou",
            "Sem treino no trimestre": "Quem paga e não treina"}
 FUNDO = "F4F4F2"
+CONTEXTO = {}  # linha "Plano, canal e relógio" de cada cartão, preenchida em main()
 
 doc = Document()
 sec = doc.sections[0]
@@ -144,6 +145,7 @@ def lado_a_lado(a, b, leg_a, leg_b, larg=8.3):
 
 
 def cartao(seg, titulo, numeros, campos):
+    campos = campos[:1] + [("Plano, canal e relógio", CONTEXTO[seg])] + campos[1:]
     t = doc.add_table(rows=1 + len(campos), cols=2)
     sem_bordas(t)
     margens(t, 0.16)
@@ -187,6 +189,13 @@ def main():
                  val["Rua · quase parou"]["pct_da_receita_perdida"] + val["Sem treino no trimestre"]["pct_da_receita_perdida"])
     sem = camp[("Sem treino no trimestre", "anual", "desafio")], camp[("Sem treino no trimestre", "anual", "conteudo")]
     g = car["gatilho"]
+    pf, anual = n["perfil"], seg["pct_anual_por_segmento"]
+    loja = lambda s: pf["cobrança · app_store"][s] + pf["cobrança · google_play"][s]
+    relogio = lambda s: 100 - pf["relógio · nenhum"][s]
+    for s in ORDEM:
+        CONTEXTO[s] = (f"{br(anual[s], 0)}% no anual (base {br(seg['pct_anual_base'], 0)}%) · {br(loja(s), 0)}% pagam pela loja "
+                       f"do celular (base {br(loja('base'), 0)}%) · {br(relogio(s), 0)}% com Garmin ou Apple Watch (base "
+                       f"{br(relogio('base'), 0)}%) · {br(pf['região · Sudeste'][s], 0)}% no Sudeste (base {br(pf['região · Sudeste']['base'], 0)}%).")
 
     # ---------------------------------------------------------------- capa e resumo
     doc.add_paragraph(style="Title").add_run("Quem são os assinantes da Vitaliza e como agir com cada grupo")
@@ -285,7 +294,10 @@ def main():
     # ---------------------------------------------------------------- 4. personas
     doc.add_heading("4. Os segmentos: quem são as pessoas", level=1)
     figura("seg", "02_segmentos", 16.5, "Fig. 6. Tamanho de cada segmento e as três medidas que o formam.")
-    p("Os cartões descrevem as pessoas e o que muda para produto, conteúdo e comunicação. Não falam de saída: ela entra na seção 5.",
+    p("Os cartões descrevem as pessoas e o que muda para produto, conteúdo e comunicação. Não falam de saída: ela entra na seção 5. "
+      "Plano, canal de cobrança, relógio e região ficam perto da base em quase todos os grupos: o que separa as pessoas é "
+      "como treinam. A exceção é o plano: quem está chegando é mais mensal, e quem desacelerou ou não treina é quase todo "
+      "anual (no mensal, quem para de treinar cancela).",
       depois=6)
     m = lambda s, c, d=1: br(med[s][c], d)
     cartao("Rua · constante", f"{PERSONA['Rua · constante']} · Rua · constante",

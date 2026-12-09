@@ -1,8 +1,14 @@
 # Projeto Vitaliza · G10
 
 ## O case
-A Vitaliza é um app de assinatura para quem treina. O grupo estuda a saída de assinantes:
-quem sai, por quê e em quem vale a pena agir. Enunciado e dicionário de dados estão em docs/.
+A Vitaliza é um app de assinatura para quem treina. Enunciado e dicionário de dados estão em docs/.
+
+## O escopo desta etapa
+- A ordem é: preparar a base de 30/09/2026 → descrever os assinantes → formar os segmentos com o K-Means →
+  caracterizar cada segmento pelas pessoas (como treinam, plano, canal, relógio, o que declararam).
+- Os segmentos são formados sem a informação de saída e sem valor. Saída, valor e campanha entram só depois,
+  como leitura dos segmentos. Modelo de churn e plano de ação são da semana 10.
+- Números e decisões entram na `main` só depois da revisão de outro integrante no PR.
 
 ## Os dados
 - Os arquivos originais estão em dados/brutos/. Nunca altere, mova ou apague esses arquivos.

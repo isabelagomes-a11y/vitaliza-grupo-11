@@ -25,6 +25,16 @@ def ler(caminho):
     return json.loads((SAIDAS / caminho).read_text(encoding="utf-8"))
 
 
+def perfil():
+    """% de cada segmento e da base por categoria (plano de cobrança, relógio, região...), de perfil_diferencas.csv."""
+    out = {}
+    with open(SAIDAS / "graficos_caracterizacao" / "perfil_diferencas.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            v = out.setdefault(f"{r['variavel']} · {r['categoria']}", {"base": float(r["pct_base"])})
+            v[r["segmento"]] = float(r["pct_segmento"])
+    return out
+
+
 def conferir(n):
     """Cada total tem de ser a soma das partes. Devolve a lista de conferências feitas."""
     feitas = []
@@ -62,7 +72,8 @@ def main():
         enunciado = list(csv.DictReader(f))
     n = {"eda": ler("graficos_eda/numeros_eda.json"), "segmentacao": ler("graficos_segmentacao/segmentacao.json"),
          "caracterizacao": ler("graficos_caracterizacao/caracterizacao.json"),
-         "recontagem": ler("recontagem_treinos/recontagem_treinos.json"), "enunciado": enunciado}
+         "recontagem": ler("recontagem_treinos/recontagem_treinos.json"), "enunciado": enunciado,
+         "perfil": perfil()}
     n["conferencias"] = conferir(n)
     ENTREGA.mkdir(parents=True, exist_ok=True)
     NUMEROS.write_text(json.dumps(n, ensure_ascii=False, indent=1, default=float), encoding="utf-8")

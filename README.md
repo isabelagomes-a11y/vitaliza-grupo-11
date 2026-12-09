@@ -1,7 +1,9 @@
-# Vitaliza · grupo 10
+# Vitaliza · G10
 
-Projeto do MBA Inteli (Aula 2) sobre o case Vitaliza, um app de assinatura para quem treina.
-O grupo analisa a saída de assinantes: quem sai, por quê e em quem vale a pena agir.
+Projeto do MBA Inteli (módulo 2) sobre o case Vitaliza, um app de assinatura para quem treina.
+Nesta etapa (entrega parcial, revisada para a final) o grupo prepara a base, descreve quem são os assinantes e os
+segmenta com o K-Means, sem usar a informação de quem saiu. Saída e valor entram depois, como leitura dos segmentos;
+o modelo de churn e o plano de ação são da semana 10.
 
 As regras de trabalho do grupo (e do agente) estão em [AGENTS.md](AGENTS.md).
 
