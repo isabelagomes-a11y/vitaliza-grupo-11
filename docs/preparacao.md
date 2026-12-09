@@ -29,10 +29,15 @@ Quem não tem relógio fica igual, como esperado. Quem tem relógio passa a trei
 | Passo | Linhas antes | Linhas depois | Afetadas |
 | --- | ---: | ---: | ---: |
 | Tipos em inglês traduzidos (run, walk, strength, ride) | 1.254.475 | 1.254.475 | 376.930 |
+| HIIT e funcional unificados em "funcional/hiit" | 1.254.475 | 1.254.475 | 255.410 |
 | Horário do Garmin de UTC para Brasília (−3h) | 1.254.475 | 1.254.475 | 207.954 |
-| Cópias relógio + app juntadas num treino | 1.254.475 | 1.245.085 | 9.390 removidas |
-| Registros repetidos de qualquer origem juntados | 1.245.085 | 1.244.973 | 112 removidas |
+| Cópias relógio + app juntadas num treino | 1.254.475 | 1.245.083 | 9.392 removidas |
+| Registros repetidos de qualquer origem juntados | 1.245.083 | 1.244.971 | 112 removidas |
 
+- **HIIT e funcional.** O relógio não tem o tipo HIIT e grava esse treino como "funcional": o funcional
+  do relógio tem a mesma duração mediana (32 min) e a mesma frequência cardíaca (141) do HIIT do app, e
+  HIIT + funcional somam 20% dos treinos em todas as origens. Sem unificar, a modalidade dependeria da
+  origem e a cópia de um HIIT do app no relógio não seria reconhecida. Encontrado na exploração (frente B).
 - **Fuso do Garmin.** Sem a correção, os treinos do Garmin aparecem 3 horas depois dos das outras
   origens, hora a hora. Com −3h, as três distribuições ficam iguais.
 - **Cópias.** Um treino é cópia quando o mesmo usuário tem o mesmo tipo de treino no relógio e no app,
@@ -54,12 +59,12 @@ Pares de treinos do mesmo usuário e tipo que continuam como dois treinos, pela 
 
 | Diferença de início | app + app | relógio + app | relógio + relógio | Diferença de duração (mediana) |
 | --- | ---: | ---: | ---: | --- |
-| 0 min | 375 | 79 | 180 | 13 a 17 min |
-| 1–2 min | 1.399 | 290 | 571 | 14 a 17 min |
-| 3–5 min | 2.295 | 400 | 857 | 12 a 15 min |
-| 6–15 min | 7.287 | 1.396 | 2.664 | 13 a 15 min |
-| 16–30 min | 9.938 | 1.896 | 3.631 | 13 a 14 min |
-| 31–60 min | 16.668 | 3.170 | 6.244 | 13 a 15 min |
+| 0 min | 375 | 85 | 180 | 13 a 17 min |
+| 1–2 min | 1.399 | 309 | 571 | 14 a 16 min |
+| 3–5 min | 2.295 | 431 | 857 | 12 a 14 min |
+| 6–15 min | 7.286 | 1.519 | 2.664 | 13 a 14 min |
+| 16–30 min | 9.936 | 2.079 | 3.631 | 13 min |
+| 31–60 min | 16.667 | 3.470 | 6.236 | 13 min |
 
 Em todas as faixas, a duração dos dois treinos difere em cerca de 13 a 17 minutos, e a quantidade de
 pares por minuto de diferença é parecida. Não há sinal de cópia: são treinos diferentes.
@@ -69,12 +74,12 @@ app mais próximo do mesmo usuário e tipo:
 
 | Registro do app mais próximo | Apple Health | Garmin | Total | % |
 | --- | ---: | ---: | ---: | ---: |
-| Até 60 min | 4.539 | 2.858 | 7.397 | 2,0 |
-| De 1h a 24h | 12.010 | 7.756 | 19.766 | 5,3 |
-| Só em outro dia | 128.396 | 153.276 | 281.672 | 75,6 |
-| Nenhum treino desse tipo no app em 2026 | 19.861 | 44.040 | 63.901 | 17,1 |
+| Até 60 min | 4.947 | 3.111 | 8.058 | 2,2 |
+| De 1h a 24h | 13.125 | 8.481 | 21.606 | 5,8 |
+| Só em outro dia | 133.744 | 163.041 | 296.785 | 79,6 |
+| Nenhum treino desse tipo no app em 2026 | 12.990 | 33.297 | 46.287 | 12,4 |
 
-93% dos treinos do relógio não têm nenhum registro do app no mesmo dia. São treinos que o `uso_mensal`
+92% dos treinos do relógio não têm nenhum registro do app no mesmo dia. São treinos que o `uso_mensal`
 não contava. Entre maio e julho de 2026, 8.192 usuários registraram treinos pelo relógio, e 2.140 deles
 treinaram só pelo relógio, sem nenhum treino no app.
 
@@ -92,10 +97,10 @@ segundo começa antes de o primeiro terminar.
 | u_67737704 | 02/03 20:27 | pedal | 69,0 min | — | Apple Health |
 | u_67737704 | 02/03 20:46 | pedal | 44,3 min | — | Apple Health |
 
-- 47.719 treinos (3,8%) começam antes de terminar outro do mesmo tipo do mesmo usuário; contra qualquer
-  tipo, 103.302 (8,3%).
-- 87,6% são da mesma origem, quase sempre app com app. Não vêm da recontagem com o relógio.
-- A taxa cresce com o volume de treinos do usuário: 0,3% em quem treina pouco e 4,5% em quem treina
+- 48.096 treinos (3,9%) começam antes de terminar outro do mesmo tipo do mesmo usuário; contra qualquer
+  tipo, 103.300 (8,3%).
+- 86,9% são da mesma origem, quase sempre app com app. Não vêm da recontagem com o relógio.
+- A taxa cresce com o volume de treinos do usuário: 0,3% em quem treina pouco e 4,6% em quem treina
   muito. É o padrão de registros independentes que se cruzam, não de cópias.
 - O `uso_mensal` da empresa conta os dois registros.
 

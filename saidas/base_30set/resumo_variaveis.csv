@@ -14,7 +14,7 @@ como treina,treinou_no_periodo,0,0.0,"mediana 1.00 (p5 1.00, p95 1.00)"
 como treina,treinos_mes,0,0.0,"mediana 7.67 (p5 0.33, p95 20.33)"
 como treina,dias_ativos_mes,0,0.0,"mediana 6.67 (p5 0.33, p95 15.00)"
 como treina,pct_ar_livre,737,5.0,"mediana 0.72 (p5 0.03, p95 1.00)"
-como treina,modalidade_principal,737,5.0,corrida 38%; hiit 17%; forca 14%; caminhada 12%
+como treina,modalidade_principal,737,5.0,corrida 38%; funcional/hiit 27%; caminhada 12%; forca 11%
 como treina,periodo_principal,737,5.0,noite 49%; manhã 48%; tarde 4%
 como treina,duracao_mediana_min,737,5.0,"mediana 40.90 (p5 31.80, p95 65.40)"
 como treina,pct_com_companhia,737,5.0,"mediana 0.00 (p5 0.00, p95 0.08)"

@@ -75,7 +75,7 @@ com o plano na descrição e pedir a revisão de um colega que não seja o dono.
 
 Pronta no PR `recontagem-treinos`. Detalhes em `docs/preparacao.md`. Duas decisões ficam com o revisor:
 
-- Juntar ou não os treinos sobrepostos (47.719 marcados com `sobreposto`).
+- Juntar ou não os treinos sobrepostos (48.096 marcados com `sobreposto`).
 - Rever a regra "não contatar o anual com pouco uso" com a camada nova. Essa decisão passa para a
   frente D se o revisor preferir decidir com os segmentos prontos.
 

@@ -12,6 +12,7 @@ import pandas as pd
 from .config import DADOS
 
 TIPOS_EN = {"run": "corrida", "walk": "caminhada", "strength": "forca", "ride": "pedal"}
+FUNCIONAL_HIIT = "funcional/hiit"
 AR_LIVRE = ["corrida", "caminhada", "pedal"]
 RELOGIO = ["garmin", "apple_health"]
 
@@ -41,6 +42,13 @@ def limpar_atividades(at: pd.DataFrame | None = None, verbose: bool = True) -> p
     n_en = at.tipo.isin(TIPOS_EN).sum()
     at["tipo"] = at.tipo.replace(TIPOS_EN)
     log(f"tipos em inglês traduzidos: {n_en:,}")
+
+    # D-treinos-7: o relógio não tem "hiit" e grava esse treino como "funcional" (mesma duração
+    # mediana, 32 min, e mesma FC, 141). Sem unificar, a modalidade depende da origem e a cópia
+    # hiit (app) + funcional (relógio) do mesmo treino não é reconhecida. Vem antes das cópias.
+    n_fh = at.tipo.isin(["hiit", "funcional"]).sum()
+    at["tipo"] = at.tipo.replace({"hiit": FUNCIONAL_HIIT, "funcional": FUNCIONAL_HIIT})
+    log(f"hiit e funcional unificados em '{FUNCIONAL_HIIT}': {n_fh:,}")
 
     # D-treinos-2: Garmin grava em UTC; Brasília = UTC - 3h
     at["inicio_original"] = pd.to_datetime(at.inicio)

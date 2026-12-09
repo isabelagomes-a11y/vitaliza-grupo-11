@@ -1,28 +1,28 @@
 {
   "treinos": {
-    "depois_da_limpeza": 1244973,
-    "copias_juntadas": 9389,
+    "depois_da_limpeza": 1244971,
+    "copias_juntadas": 9391,
     "repetidos_juntados": 112,
     "por_origem": {
-      "app": 872237,
+      "app": 872235,
       "garmin": 207930,
       "apple_health": 164806
     }
   },
   "relogio_sem_app": {
-    "app a até 60 min": 7397,
-    "app a 1h–24h": 19766,
-    "app só em outro dia": 281672,
-    "nenhum treino desse tipo no app em 2026": 63901
+    "app a até 60 min": 8058,
+    "app a 1h–24h": 21606,
+    "app só em outro dia": 296785,
+    "nenhum treino desse tipo no app em 2026": 46287
   },
   "usuarios_relogio_mai_jul": {
     "com_treino_de_relogio": 8192,
     "so_relogio_sem_app": 2140
   },
   "sobrepostos": {
-    "mesmo_tipo": 47719,
-    "qualquer_tipo": 103302,
-    "mesmo_tipo_mesma_origem": 41785,
+    "mesmo_tipo": 48096,
+    "qualquer_tipo": 103300,
+    "mesmo_tipo_mesma_origem": 41780,
     "treinos_mes_mai_jul_media": [
       5.99,
       5.76
