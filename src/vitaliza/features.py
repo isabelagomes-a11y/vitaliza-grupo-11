@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from .base import D, ativos_em
+from .treinos import limpar_atividades
 
 
 def nz(s):
@@ -61,6 +62,16 @@ def classify_objetivo(t):
     return "outro"
 
 
+def idade_em(nascimento: pd.Series, ref) -> pd.Series:
+    """Idade em anos na data de referência; vazia quando sai de 0 a 100 anos (decisão de 01/11).
+
+    Nos dados, as idades impossíveis vêm de dois nascimentos-padrão: 01/01/1900 e 12/05/2031.
+    Limitar a um intervalo (como o código fazia, 14 a 90) transformaria o erro num valor plausível.
+    """
+    idade = (pd.Timestamp(ref) - nascimento).dt.days / 365.25
+    return idade.where(idade.between(0, 100))
+
+
 def parse_dias(s):
     if not isinstance(s, str):
         return np.nan
@@ -81,9 +92,8 @@ def load_all():
 
     uso = pd.read_csv(D + "uso_mensal.csv", dtype={"user_id": str, "mes": str})
 
-    at = pd.read_parquet(D + "atividades.parquet")
-    at["inicio"] = pd.to_datetime(at.inicio)
-    at["tipo"] = at.tipo.replace({"run": "corrida", "walk": "caminhada", "strength": "forca", "ride": "pedal"})
+    # treinos de todas as origens: tipos traduzidos, Garmin em Brasília, cópias relógio + app juntadas
+    at = limpar_atividades(pd.read_parquet(D + "atividades.parquet"))
     at["com"] = at.treino_com.fillna("").ne("")
 
     am = pd.read_csv(D + "amizades.csv", dtype=str, parse_dates=["desde"])
@@ -161,7 +171,7 @@ def snapshot(ref, sp, e, a, X, horizon=60):
     u = X["u"].set_index("user_id")
     f["android"] = u.sistema.reindex(f.index).eq("android").astype(int)
     f["relogio"] = u.relogio_conectado.reindex(f.index).ne("nenhum").astype(int)
-    f["idade"] = ((ref - u.data_nascimento.reindex(f.index)).dt.days / 365.25).clip(14, 90)
+    f["idade"] = idade_em(u.data_nascimento.reindex(f.index), ref)
     f["mulher"] = u.sexo.reindex(f.index).eq("F").astype(int)
     for c in ["influenciador", "meta_ads", "indicacao", "google_ads", "parceria_corporativa"]:
         f[f"aq_{c}"] = u.canal_aquisicao.reindex(f.index).eq(c).astype(int)
