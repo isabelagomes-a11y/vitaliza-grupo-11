@@ -1,4 +1,4 @@
-# Projeto Vitaliza · grupo 10
+# Projeto Vitaliza · G10
 
 ## O case
 A Vitaliza é um app de assinatura para quem treina. O grupo estuda a saída de assinantes:
@@ -32,11 +32,13 @@ quem sai, por quê e em quem vale a pena agir. Enunciado e dicionário de dados 
 - JupyterLab (Windows): `.venv\Scripts\jupyter lab`
 - Recriar o ambiente: `python -m venv .venv` e depois `.venv\Scripts\python -m pip install -r requirements.txt`
 - macOS: `source .venv/bin/activate` · JupyterLab: `.venv/bin/jupyter lab` · recriar: `uv venv --python 3.12 .venv` e `uv pip install --python .venv/bin/python -r requirements.txt` (sem `pywinpty`, que é só do Windows)
-- Semana 5, na raiz do projeto (macOS: `.venv/bin/python`; Windows: `.venv\Scripts\python`, com barras `\`):
-  - EDA: `src/build_eda.py` · k-means de apoio: `src/build_kmeans.py` · pasta para o Drive: `src/montar_entrega_semana5.py`
+- Entrega final, na raiz do projeto (macOS: `.venv/bin/python`; Windows: `.venv\Scripts\python`, com barras `\`):
+  - base, exploração, segmentação e caracterização, nessa ordem: `src/build_base_30set.py`, `src/build_eda.py`,
+    `src/build_segmentacao.py`, `src/build_caracterizacao.py` · pasta para o Drive: `src/montar_entrega_final.py`
   - conferência com o enunciado: `src/conferencia_enunciado.py` · completude de uma base: `src/completude.py <base>`
-  - relatório e mini deck: `src/entrega/dados.py`, `src/entrega/graficos.py`, `src/entrega/relatorio.py`, `src/entrega/minideck.py`
-    (o PDF sai do Word e do PowerPoint)
+  - relatório e apresentação: `src/entrega/dados.py` (junta e confere os números), depois `src/entrega/relatorio.py`
+    e `src/entrega/apresentacao.py` (o PDF sai do Word e do PowerPoint)
+  - o grupo é o G10 em todo documento de entrega; `vitaliza-grupo-11` é só o nome do repositório
   - no Windows, os scripts que executam notebooks precisam do kernel do `.venv`: registre uma vez com
     `.venv\Scripts\python -m ipykernel install --prefix .venv --name vitaliza` e rode com `$env:VITALIZA_KERNEL = "vitaliza"`
 - Python 3.12; pandas 3.1.0, pyarrow 26.0.0, matplotlib 3.11.2, jupyterlab 4.6.4 (lista completa em requirements.txt)
