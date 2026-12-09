@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="788.76pt" height="221.832pt" viewBox="0 0 788.76 221.832" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T19:59:18.075032</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 221.832 
+L 788.76 221.832 
+L 788.76 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 110.027273 214.632 
+L 440.933636 214.632 
+L 440.933636 58.256262 
+L 110.027273 58.256262 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #666666" x="106.527273" y="201.261277" transform="rotate(-0 106.527273 201.261277)">Sem treino no trimestre</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #666666" x="106.527273" y="170.490765" transform="rotate(-0 106.527273 170.490765)">Rua · quase parou</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #666666" x="106.527273" y="139.720254" transform="rotate(-0 106.527273 139.720254)">Chegando</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #666666" x="106.527273" y="108.949743" transform="rotate(-0 106.527273 108.949743)">Vídeo · constante</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #666666" x="106.527273" y="78.179232" transform="rotate(-0 106.527273 78.179232)">Rua · constante</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 110.027273 207.524012 
+L 144.389304 207.524012 
+L 144.389304 188.446295 
+L 110.027273 188.446295 
+z
+" clip-path="url(#p62a123b6f8)" style="fill: #b5b5b5"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 110.027273 176.753501 
+L 222.562926 176.753501 
+L 222.562926 157.675784 
+L 110.027273 157.675784 
+z
+" clip-path="url(#p62a123b6f8)" style="fill: #ee7fac"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 110.027273 145.98299 
+L 278.401227 145.98299 
+L 278.401227 126.905273 
+L 110.027273 126.905273 
+z
+" clip-path="url(#p62a123b6f8)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 110.027273 115.212478 
+L 385.782576 115.212478 
+L 385.782576 96.134761 
+L 110.027273 96.134761 
+z
+" clip-path="url(#p62a123b6f8)" style="fill: #f47230"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 110.027273 84.441967 
+L 378.051119 84.441967 
+L 378.051119 65.36425 
+L 110.027273 65.36425 
+z
+" clip-path="url(#p62a123b6f8)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 110.027273 214.632 
+L 110.027273 58.256262 
+" style="fill: none; stroke: #bdbdbd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #666666" x="148.684558" y="200.055466" transform="rotate(-0 148.684558 200.055466)">4%</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #666666" x="226.85818" y="169.284955" transform="rotate(-0 226.85818 169.284955)">13%</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #666666" x="282.696481" y="138.514444" transform="rotate(-0 282.696481 138.514444)">20%</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #666666" x="390.07783" y="107.743932" transform="rotate(-0 390.07783 107.743932)">32%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #666666" x="382.346373" y="76.973421" transform="rotate(-0 382.346373 76.973421)">31%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #191919" x="110.027273" y="52.256262" transform="rotate(-0 110.027273 52.256262)">% da receita mensal (30/09)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_9">
+    <path d="M 450.653636 214.632 
+L 781.56 214.632 
+L 781.56 58.256262 
+L 450.653636 58.256262 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_6">
+     <g id="line2d_6"/>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_7"/>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_8"/>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_9"/>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_10"/>
+    </g>
+   </g>
+   <g id="patch_10">
+    <path d="M 450.653636 207.524012 
+L 524.12129 207.524012 
+L 524.12129 188.446295 
+L 450.653636 188.446295 
+z
+" clip-path="url(#p93f0ebbca3)" style="fill: #b5b5b5"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 450.653636 176.753501 
+L 644.890036 176.753501 
+L 644.890036 157.675784 
+L 450.653636 157.675784 
+z
+" clip-path="url(#p93f0ebbca3)" style="fill: #ee7fac"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 450.653636 145.98299 
+L 663.005348 145.98299 
+L 663.005348 126.905273 
+L 450.653636 126.905273 
+z
+" clip-path="url(#p93f0ebbca3)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 450.653636 115.212478 
+L 726.408939 115.212478 
+L 726.408939 96.134761 
+L 450.653636 96.134761 
+z
+" clip-path="url(#p93f0ebbca3)" style="fill: #f47230"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 450.653636 84.441967 
+L 701.248784 84.441967 
+L 701.248784 65.36425 
+L 450.653636 65.36425 
+z
+" clip-path="url(#p93f0ebbca3)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 450.653636 214.632 
+L 450.653636 58.256262 
+" style="fill: none; stroke: #bdbdbd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #666666" x="529.153321" y="200.055466" transform="rotate(-0 529.153321 200.055466)">7%</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #666666" x="649.922067" y="169.284955" transform="rotate(-0 649.922067 169.284955)">19%</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #666666" x="668.037379" y="138.514444" transform="rotate(-0 668.037379 138.514444)">21%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #666666" x="731.44097" y="107.743932" transform="rotate(-0 731.44097 107.743932)">27%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #666666" x="706.280815" y="76.973421" transform="rotate(-0 706.280815 76.973421)">25%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #191919" x="450.653636" y="52.256262" transform="rotate(-0 450.653636 52.256262)">% da receita que saiu em 60 dias (desde 31/07)</text>
+   </g>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #191919" x="7.2" y="14.844287" transform="rotate(-0 7.2 14.844287)">Quem quase parou ou não treina é 17% da receita, mas 27% do que saiu</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p62a123b6f8">
+   <rect x="110.027273" y="58.256262" width="330.906364" height="156.375738"/>
+  </clipPath>
+  <clipPath id="p93f0ebbca3">
+   <rect x="450.653636" y="58.256262" width="330.906364" height="156.375738"/>
+  </clipPath>
+ </defs>
+</svg>

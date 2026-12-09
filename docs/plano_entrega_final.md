@@ -58,7 +58,7 @@ aprovação ficam registrados na descrição do PR.
 | A. Preparação (em revisão) | Recontagem dos treinos (fuso do Garmin, cópias do relógio, tipos traduzidos); idades impossíveis vazias; base de 30/09 descritiva, sem rótulo nem valor; entradas no `decisoes.md`; documento de preparação | 3.1, 2.1, 1.3 | — | | |
 | B. Exploração (em revisão) | Retrato da base com as oito variáveis; distribuição de cada candidata do K-Means (binário do plano, zeros do ar livre, motivo do log); documento de exploração | 3.2, 2.2, 1.3 | A | | |
 | C. Segmentação (em revisão) | K-Means sem a saída; tratamento do plano e de quem não treinou; k pelas lentes; notebook sem avisos; documento de segmentação | 3.3, 2.3, 1.3 | A, B | | |
-| D. Caracterização e leitura | Persona de cada grupo descrita pelas pessoas, com implicações para produto, conteúdo e comunicação; depois, saída, valor e campanha de agosto como leitura de cada grupo; renovação como gatilho | 3.4, 3.5 | C | | |
+| D. Caracterização e leitura (em revisão) | Persona de cada grupo descrita pelas pessoas, com implicações para produto, conteúdo e comunicação; depois, saída, valor e campanha de agosto como leitura de cada grupo; renovação como gatilho | 3.4, 3.5 | C | | |
 | E. Executivo | Relatório e apresentação reescritos (assinantes → segmentos → leitura de risco), métricas traduzidas, total do cartão A conferido, G10/G11 padronizado, seis slides | 1.2, 2.1, 2.2, Negócios | D | | |
 | F1. Modelo de churn | Modelo refeito com a contagem nova, interpretação, análise de erros, threshold, score na base de 30/09 | Semana 10, Tecnologia | A, C | | |
 | F2. App preditivo-generativo | App em Marimo com o score e a mensagem de retenção gerada pela GenAI a partir do segmento, do score e das variáveis | Semana 10, Tecnologia | F1, D | | |
@@ -132,7 +132,12 @@ O que foi pedido:
 **Pronta quando:** os grupos saem só do K-Means, são estáveis e cada um tem uma diferença clara de
 comportamento que não seja só o plano.
 
-### D. Caracterização e leitura
+### D. Caracterização e leitura · em revisão
+
+Pronta no PR `caracterizacao` (dona: Isabela). Resultado em `docs/caracterizacao.md`: personas sem saída,
+depois saída, valor, campanha e gatilho por segmento. Decisão pendente do grupo: a regra "não contatar".
+
+O que foi pedido:
 
 **Parte de:** os segmentos da frente C e a base de 30/09.
 
