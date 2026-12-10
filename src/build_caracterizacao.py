@@ -317,12 +317,12 @@ md("""
   mais que o controle. Quem esqueceu que paga é lembrado pela mensagem. Isso confirma a regra "não contatar"
   para este grupo.
 - **Rua · quase parou (anual):** nenhuma das três ações teve efeito claro, nem para o bem nem para o mal. A regra
-  "não contatar" não tem apoio nos dados aqui: o contato não atrapalhou, mas também não ajudou.
+  "não contatar" não tem apoio nos dados aqui: não há evidência de que o contato atrapalhou, nem de que ajudou.
 - **Chegando (anual):** o desafio reduziu o desligamento da renovação.
 - **Mensais dos grupos "constante" e de "Chegando":** o cupom reduziu a saída em 5 a 7 pontos; o desafio ajudou em
   "Vídeo · constante" e em "Chegando".
-- **Cuidado:** são 24 comparações. Efeitos com o intervalo encostando no zero (por exemplo, o desafio no anual de
-  "Rua · constante") podem ser acaso; os de "Sem treino" e o cupom no mensal são os mais sólidos.
+- **Cuidado:** são 24 comparações. Efeitos com o intervalo encostando no zero (o lado mais perto de zero a menos de
+  0,5 ponto dele: o desafio no anual de "Rua · constante" e no mensal de "Chegando") podem ser acaso; os de "Sem treino" e o cupom no mensal são os mais sólidos.
 """)
 
 md("""
@@ -355,7 +355,7 @@ md("""
 | Rua · constante | mensal: todo mês · anual: 60 dias antes da renovação | Mensal: cupom. Anual: nenhuma ação com efeito sólido; manter o produto (planilhas, desafios de distância) |
 | Vídeo · constante | mensal: todo mês · anual: 60 dias antes da renovação | Mensal: cupom ou desafio. Anual: um terço não renova e nenhuma ação de agosto mudou isso; investigar o motivo (F1/F3) |
 | Chegando | nas primeiras semanas | Mensal: cupom ou desafio. Anual: desafio. Produto: meta realista nas primeiras semanas |
-| Rua · quase parou | antes de desligar a renovação (bem antes dos 60 dias) | Na janela de 60 dias, três em cada quatro já desligaram a renovação. Nenhuma oferta de agosto mostrou efeito, e contatar não atrapalhou. Propor retomada (produto) mais cedo, assim que a pessoa começa a desacelerar, e testar com controle |
+| Rua · quase parou | antes de desligar a renovação (bem antes dos 60 dias) | Na janela de 60 dias, três em cada quatro já desligaram a renovação. Nenhuma oferta de agosto mostrou efeito, e não há evidência de que contatar atrapalhou. Propor retomada (produto) mais cedo, assim que a pessoa começa a desacelerar, e testar com controle |
 | Sem treino no trimestre | — | **Não contatar perto da renovação**: o contato aumentou em 18 a 21 pontos quem desligou a renovação |
 
 **Decisão do grupo:** a regra "não contatar" do anual com pouco uso vale para "Sem treino no trimestre", mas não

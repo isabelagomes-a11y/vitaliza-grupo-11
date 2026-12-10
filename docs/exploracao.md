@@ -68,8 +68,12 @@ padronizadas. A frente C confirma ou muda esta proposta e registra a decisão no
 
 - **Tempo de casa.** A entrada de assinantes hoje ativos sobe de cerca de 80 por trimestre até meados
   de 2024 para 472 no 3º trimestre de 2024 (`numeros_eda.json`, `entradas_por_trimestre_ativos`).
-  Coincide com o crescimento descrito no enunciado, mas também com o início do log de eventos
-  (01/07/2024). Se vier da reconstrução, o tempo de casa de quem entrou antes precisa de ajuste.
+  Coincide com o crescimento descrito no enunciado e com o início do log de eventos (01/07/2024).
+  **Conferido na revisão do PR #7 (sugestão do Igor):** o salto aparece também em todos os assinantes do
+  `assinaturas.csv` (de cerca de 350 por trimestre até 2024T2 para 2.489 em 2024T3), e o tempo de casa vem
+  desse arquivo, não da reconstrução. Não é efeito da reconstrução; o tempo de casa fica como está. O que
+  os dados não dizem é se antes de 2024 a empresa era menor ou se o arquivo guarda só parte desse histórico
+  (`entradas_por_trimestre_todos` em `numeros_eda.json`).
 - **Gráficos estáticos.** Os gráficos são imagens no notebook, sem interação. As tabelas por trás de
   cada um saem das células do notebook.
 

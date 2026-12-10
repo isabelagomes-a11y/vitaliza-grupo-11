@@ -13,7 +13,7 @@ de comportamento os 14.753 assinantes de 30/09/2026 se dividem.
 
 | | O quê | Por quê |
 | --- | --- | --- |
-| Entra | Treinos por mês (raiz), % ao ar livre, meses de casa (log), padronizados | Variáveis escolhidas e transformadas na exploração (`docs/exploracao.md`, seção 4) |
+| Entra | Treinos por mês (raiz), % ao ar livre, meses de casa (log(1 + x), `np.log1p`), padronizados | Variáveis escolhidas e transformadas na exploração (`docs/exploracao.md`, seção 4) |
 | Fica fora | Saída e valor | Os grupos se formam sem saber quem saiu nem quanto paga; a leitura de saída vem na frente D |
 | Fica fora | Plano e renovação | Dizem quando agir, não quem é a pessoa; voltam como gatilho na frente D. Na semana 5, o plano 0/1 dividiu os grupos sozinho (correção, 3.3) |
 | Fica fora | Duração mediana e seguidores | Testadas: baixam a silhueta de 0,33 para 0,29 e 0,27 (seção 2.2 do notebook) |
@@ -63,7 +63,7 @@ amostra, praticamente as mesmas pessoas caem nos mesmos grupos.
 
 - **"Constante" é treinar com regularidade, não tempo de casa.** Cada grupo "constante" tem cerca de
   1.100 recém-chegados que já treinam bem.
-- **"Chegando" mistura os dois ambientes:** 1.744 na rua e 919 em vídeo, quase todos com menos de 6 meses.
+- **"Chegando" mistura os dois ambientes:** 1.744 na rua e 920 em vídeo (2.664), todos menos um com menos de 6 meses.
 - **Os nomes saem do perfil mediano de cada grupo**, não do número do cluster. Os limites usados para
   nomear (menos de 3 treinos por mês, menos de 6 meses de casa, 50% ao ar livre) não formam os grupos:
   quem forma é o K-Means.

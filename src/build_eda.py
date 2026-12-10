@@ -239,6 +239,18 @@ ini_tri = (pd.Timestamp("2026-10-01") - pd.to_timedelta(b.meses_casa * 30.44, un
 N["entradas_por_trimestre_ativos"] = ini_tri.value_counts().sort_index().to_dict()
 N["assimetria"]
 """)
+
+md("""
+**Conferência do salto de 2024 (sugerida na revisão do PR #7).** O tempo de casa vem do início da
+assinatura no `assinaturas.csv`, não da reconstrução pelos eventos. Se o salto aparecer também nas
+entradas de **todos** os assinantes do arquivo, e não só dos ativos hoje, ele não é efeito da reconstrução.
+""")
+code("""
+todos = a.groupby("user_id").inicio.min().dt.to_period("Q").astype(str).value_counts().sort_index()
+ativos = pd.Series(N["entradas_por_trimestre_ativos"])
+N["entradas_por_trimestre_todos"] = todos.to_dict()
+pd.DataFrame({"todos os assinantes": todos, "ativos em 30/09": ativos}).fillna(0).astype(int).loc["2023Q1":"2025Q2"]
+""")
 md("""
 **Leitura.** A assimetria perto de zero indica uma distribuição equilibrada, sem cauda puxando a média.
 
@@ -248,8 +260,8 @@ md("""
 - **Meses de casa** (2,13 no original): o **log** deixa quase simétrica (−0,13). Proposta: log.
 - O log de meses de casa mostra uma queda brusca perto de 26 meses: a entrada de assinantes hoje ativos
   sobe de cerca de 80 por trimestre até meados de 2024 para 472 no 3º trimestre de 2024. Coincide com o
-  crescimento descrito no enunciado e também com o início do log de eventos (01/07/2024). **A conferir
-  pelo revisor**: se vier da reconstrução, o tempo de casa de quem entrou antes de 2024 precisa de ajuste.
+  crescimento descrito no enunciado e também com o início do log de eventos (01/07/2024). A conferência
+  logo abaixo mostra que o salto está no arquivo inteiro, não só nos ativos.
 
 Na semana 5, o log foi aplicado sem este gráfico (correção, 3.2).
 """)
