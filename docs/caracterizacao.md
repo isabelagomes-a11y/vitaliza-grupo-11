@@ -76,7 +76,9 @@ renovação automática.
 
 Em negrito, os efeitos cujo intervalo de 95% não cruza o zero. Os valores estão em pontos percentuais
 contra o controle do mesmo segmento e plano. São 24 comparações, então efeitos com o intervalo encostando
-no zero ("frágil") podem ser acaso.
+no zero podem ser acaso. Regra do "frágil": o lado do intervalo mais perto de zero fica a menos de 0,5 ponto
+dele (−0,2 no anual de Rua · constante; −0,1 no desafio de Chegando · mensal). O desafio de Vídeo · constante ·
+mensal (−7,7 a −0,6) passa da regra e não é marcado.
 
 ## 5. A renovação como gatilho e a regra "não contatar"
 
@@ -93,7 +95,7 @@ no zero ("frágil") podem ser acaso.
 | Rua · constante | mensal: todo mês · anual: 60 dias antes | Mensal: cupom. Anual: nada sólido; manter o produto |
 | Vídeo · constante | mensal: todo mês · anual: 60 dias antes | Mensal: cupom ou desafio. Anual: investigar por que um terço não renova |
 | Chegando | primeiras semanas | Mensal: cupom ou desafio. Anual: desafio. Meta realista no começo |
-| Rua · quase parou | assim que começa a desacelerar, bem antes da renovação | Na janela de 60 dias, 3 em cada 4 já desligaram. Nenhuma oferta teve efeito, e contatar não atrapalhou. Testar retomada mais cedo, com controle |
+| Rua · quase parou | assim que começa a desacelerar, bem antes da renovação | Na janela de 60 dias, 3 em cada 4 já desligaram. Nenhuma oferta teve efeito, e não há evidência de que contatar atrapalhou. Testar retomada mais cedo, com controle |
 | Sem treino no trimestre | — | **Não contatar perto da renovação**: o contato aumentou em 18 a 21 pontos quem desligou |
 
 **Decisão para o grupo:** a regra "não contatar" do anual com pouco uso (semana 5) tem apoio nos dados para
