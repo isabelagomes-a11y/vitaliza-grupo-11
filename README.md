@@ -23,6 +23,22 @@ As regras de trabalho do grupo (e do agente) estão em [AGENTS.md](AGENTS.md).
 - `decisoes.md`: registro de todas as decisões de limpeza de dados.
 - `.gitignore`: mantém dados, ambiente Python e `.env` fora do GitHub.
 
+## Como rodar do zero
+
+Testado num clone limpo em 10/12/2026 (Windows, Python 3.12): ambiente novo, só o `requirements.txt`, e os
+sete passos abaixo em cerca de 6 minutos. Todos os números (JSON e CSV em `saidas/`) saíram idênticos aos do
+repositório; nos notebooks mudam só os ids das células e os horários de execução.
+
+1. Clonar o repositório e criar o ambiente (Python 3.12):
+   `python -m venv .venv` e `.venv\Scripts\python -m pip install -r requirements.txt`
+   (macOS: `.venv/bin/python`; sem `pywinpty`, que é só do Windows).
+2. Colocar os arquivos do data room em `dados/brutos/` (não vão para o Git) ou indicar a pasta na variável
+   `VITALIZA_DADOS`.
+3. Na raiz do projeto, nesta ordem: `src/build_base_30set.py` → `src/build_eda.py` → `src/build_segmentacao.py` →
+   `src/build_caracterizacao.py` → `src/entrega/dados.py` → `src/entrega/relatorio.py` e
+   `src/entrega/apresentacao.py`. O `entrega/dados.py` para se algum total não bater com a soma das partes.
+4. Os PDFs saem pelo Word e pelo PowerPoint (Salvar como PDF).
+
 ## Entrega final (revisão da semana 5)
 
 | Onde | O quê |
