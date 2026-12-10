@@ -366,7 +366,7 @@ def main():
                                      "(intervalo de 95%). Azul reduz, laranja aumenta, cinza sem efeito claro.")
     rq = g["Rua · quase parou"]
     tabela(["Segmento", "Quando", "O que os dados apoiam"], [
-        (("Quem corre com rotina",), "mensal: todo mês · anual: 60 dias antes da renovação", "Mensal: cupom. Anual: desafio, com efeito pequeno (−2,9 pontos, intervalo perto do zero)"),
+        (("Quem corre com rotina",), "mensal: todo mês · anual: 60 dias antes da renovação", "Mensal: cupom. Anual: nada sólido (só o desafio, com efeito frágil); manter o produto"),
         (("Quem treina em casa",), "mensal: todo mês · anual: 60 dias antes", "Mensal: cupom ou desafio. Anual: investigar por que um terço não renova"),
         (("Quem está chegando",), "primeiras semanas", "Mensal: cupom ou desafio. Anual: desafio. Meta realista no começo"),
         (("Quem corria e desacelerou",), "assim que começa a desacelerar",
@@ -394,14 +394,15 @@ def main():
         ("Associação, não causa. ", "Só a campanha sorteada mede efeito. São 24 comparações: efeitos com o intervalo encostando no zero podem ser acaso."),
         ("Fronteiras suaves. ", "Os segmentos são estáveis, mas não têm fronteira nítida; quem está perto da fronteira pode mudar de grupo de um mês para outro."),
         ("Quem treina pouco em vídeo ", "não tem grupo próprio: fica em \"Quem treina em casa\" ou \"Quem está chegando\"."),
-        ("Tempo de casa. ", "A entrada de assinantes hoje ativos salta no 3º trimestre de 2024, quando começa o registro de eventos; a revisão da preparação confere se é crescimento real."),
+        ("Tempo de casa. ", "A entrada de assinantes salta no 3º trimestre de 2024, quando começa o registro de eventos. O salto está em todo o arquivo de assinaturas, não só nos ativos, então não é efeito da reconstrução; os dados não dizem se a empresa era menor antes ou se o arquivo guarda só parte desse histórico."),
         ("Motivo da saída. ", "A maior parte das saídas não tem motivo registrado."),
     ]:
         bullet(txt, neg)
 
     doc.add_heading("Anexo · Conferência dos totais", level=2)
     p("Todo número deste relatório vem de um só arquivo (saidas/entrega_final/numeros_entrega.json), e o script que o monta para "
-      "se algum total não for a soma das partes:", tam=9.5)
+      "se algum total não for a soma das partes. Contagens têm de bater exatamente; na receita, a diferença de até R$ 1 vem "
+      "do arredondamento de cada segmento em reais:", tam=9.5)
     tabela(["Conferência", "Total", "Soma das partes"],
            [(c["conferencia"], inteiro(c["total"]), inteiro(c["soma_das_partes"])) for c in n["conferencias"]], [10.5, 3.2, 3.3], tam=8)
 

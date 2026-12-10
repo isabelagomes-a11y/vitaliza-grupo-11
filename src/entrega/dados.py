@@ -39,8 +39,9 @@ def conferir(n):
     """Cada total tem de ser a soma das partes. Devolve a lista de conferências feitas."""
     feitas = []
 
-    def igual(nome, total, partes):
-        assert math.isclose(total, sum(partes), abs_tol=1), f"{nome}: total {total} ≠ soma {sum(partes)}"
+    def igual(nome, total, partes, tolerancia=0):
+        # contagens têm de bater exatamente; em reais, cada segmento vem arredondado, então aceita até R$ 1
+        assert math.isclose(total, sum(partes), abs_tol=tolerancia), f"{nome}: total {total} ≠ soma {sum(partes)}"
         feitas.append({"conferencia": nome, "total": total, "soma_das_partes": sum(partes)})
 
     seg, car = n["segmentacao"], n["caracterizacao"]
@@ -55,9 +56,9 @@ def conferir(n):
     for s in ORDEM:
         assert g[s]["desses, já desligaram a renovação"] <= g[s]["renovam até 29/11"] <= g[s]["anuais"], s
     igual("receita mensal = soma dos segmentos", car["receita_mensal_total"],
-          [car["valor"][s]["receita_mensal_30set"] for s in ORDEM])
+          [car["valor"][s]["receita_mensal_30set"] for s in ORDEM], tolerancia=1)
     igual("receita que saiu = soma dos segmentos", car["receita_perdida_total"],
-          [car["valor"][s]["receita_mensal_que_saiu_em_60d_desde_31jul"] for s in ORDEM])
+          [car["valor"][s]["receita_mensal_que_saiu_em_60d_desde_31jul"] for s in ORDEM], tolerancia=1)
     igual("31/07: base = soma dos segmentos", sum(car["tamanho"]["31/07"].values()), [car["tamanho"]["31/07"][s] for s in ORDEM])
     for s in ORDEM:
         npp = car["saida_60d_pct"]["n_por_plano"][s]
