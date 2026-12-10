@@ -49,6 +49,8 @@ def base_semana5(sp, e, a, X, ref=REF, fim=FIM_JANELA):
     b["treinos_mes_app"] = (um.pivot_table(index="user_id", columns="mes", values="atividades", aggfunc="sum")
                             .reindex(index=b.index, columns=meses).fillna(0).mean(axis=1))
     at = X["at"][(X["at"].inicio >= pd.Timestamp(meses[0] + "-01")) & (X["at"].inicio < ref)]
+    # quem não treinou fica com 0% ao ar livre: esta base (31/07, semana 5) serve só para medir saída e campanha.
+    # Na segmentação, quem não treinou fica sem o percentual e vai para um grupo à parte (base_descritiva).
     b["pct_ar_livre"] = at.tipo.isin(["corrida", "caminhada", "pedal"]).groupby(at.user_id).mean().reindex(b.index).fillna(0)
     b["gps_falha"] = (~at.gps_ok).groupby(at.user_id).sum().reindex(b.index).fillna(0).gt(0).astype(int)
 
