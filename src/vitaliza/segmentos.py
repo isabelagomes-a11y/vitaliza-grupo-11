@@ -9,6 +9,7 @@ import pandas as pd
 
 from .base import ativos_em
 from .features import POST_RULES
+from .treinos import treinos_por_mes
 
 REF = pd.Timestamp("2026-08-01")          # fim do dia 31/07/2026
 FIM_JANELA = pd.Timestamp("2026-09-30")   # saídas até 29/09/2026
@@ -34,17 +35,22 @@ def base_semana5(sp, e, a, X, ref=REF, fim=FIM_JANELA):
                            "renovacao", "assinatura_iniciada"])].groupby("user_id").evento.last()
     b["renov_desligada"] = r.reindex(b.index).eq("renovacao_automatica_desligada").astype(int)
 
-    # uso: treinos registrados no uso mensal (BI) de maio a julho/2026; mês sem registro = 0
-    um = X["uso"][X["uso"].mes.isin(["2026-05", "2026-06", "2026-07"])].copy()
+    # uso: treinos de todas as origens (app, Garmin, Apple Health), sem as cópias relógio + app,
+    # nos três meses completos antes da data de referência; mês sem treino = 0.
+    # Até a semana 5 a contagem vinha do uso_mensal.csv, que só conta treinos do app; ela fica em
+    # `treinos_mes_app` só para comparação.
+    meses = [(ref.to_period("M") - k).strftime("%Y-%m") for k in (3, 2, 1)]  # 31/07 ou 10/08 -> mai a jul
+    pm = treinos_por_mes(X["at"], meses).reindex(b.index).fillna(0)
+    b["treinos_mes"] = pm.mean(axis=1)
+    ant = pm[meses[:2]].mean(axis=1)
+    b["queda_uso"] = ((pm[meses[2]] < 0.5 * ant) & (ant > 0)).astype(int)
+    um = X["uso"][X["uso"].mes.isin(meses)].copy()
     um["atividades"] = um.atividades.astype(float)
-    pm = um.pivot_table(index="user_id", columns="mes", values="atividades", aggfunc="sum").reindex(b.index).fillna(0)
-    for m in ("2026-05", "2026-06", "2026-07"):
-        if m not in pm.columns:
-            pm[m] = 0
-    b["treinos_mes"] = pm[["2026-05", "2026-06", "2026-07"]].mean(axis=1)
-    ant = pm[["2026-05", "2026-06"]].mean(axis=1)
-    b["queda_uso"] = ((pm["2026-07"] < 0.5 * ant) & (ant > 0)).astype(int)
-    at = X["at"][(X["at"].inicio >= "2026-05-01") & (X["at"].inicio < ref)]
+    b["treinos_mes_app"] = (um.pivot_table(index="user_id", columns="mes", values="atividades", aggfunc="sum")
+                            .reindex(index=b.index, columns=meses).fillna(0).mean(axis=1))
+    at = X["at"][(X["at"].inicio >= pd.Timestamp(meses[0] + "-01")) & (X["at"].inicio < ref)]
+    # quem não treinou fica com 0% ao ar livre: esta base (31/07, semana 5) serve só para medir saída e campanha.
+    # Na segmentação, quem não treinou fica sem o percentual e vai para um grupo à parte (base_descritiva).
     b["pct_ar_livre"] = at.tipo.isin(["corrida", "caminhada", "pedal"]).groupby(at.user_id).mean().reindex(b.index).fillna(0)
     b["gps_falha"] = (~at.gps_ok).groupby(at.user_id).sum().reindex(b.index).fillna(0).gt(0).astype(int)
 

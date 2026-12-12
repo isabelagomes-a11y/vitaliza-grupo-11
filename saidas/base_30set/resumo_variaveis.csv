@@ -1,0 +1,27 @@
+grupo,variavel,vazios,pct_vazios,resumo
+quem é,idade,897,6.1,"mediana 46.99 (p5 31.46, p95 69.19)"
+quem é,sexo,700,4.7,F 52%; M 48%
+quem é,uf,0,0.0,SP 49%; RJ 12%; MG 7%; PR 6%
+quem é,regiao,0,0.0,Sudeste 68%; Sul 15%; Nordeste 9%; Centro-Oeste 8%
+quem é,sistema,0,0.0,android 51%; ios 49%
+como chegou,canal_aquisicao,0,0.0,organico 31%; influenciador 17%; meta_ads 16%; indicacao 15%
+como chegou,canal_cobranca,0,0.0,app_store 37%; google_play 34%; web_cartao 20%; web_pix 9%
+como chegou,meses_casa,0,0.0,"mediana 8.67 (p5 0.62, p95 54.20)"
+o que declarou,objetivo,0,0.0,vazio 30%; saude 21%; evento_com_data 16%; social 11%
+o que declarou,nivel,1029,7.0,intermediario 43%; iniciante 39%; avancado 18%
+o que declarou,dias_meta,1491,10.1,"mediana 3.00 (p5 1.00, p95 7.00)"
+como treina,treinou_no_periodo,0,0.0,"mediana 1.00 (p5 1.00, p95 1.00)"
+como treina,treinos_mes,0,0.0,"mediana 7.67 (p5 0.33, p95 20.33)"
+como treina,dias_ativos_mes,0,0.0,"mediana 6.67 (p5 0.33, p95 15.00)"
+como treina,pct_ar_livre,737,5.0,"mediana 0.72 (p5 0.03, p95 1.00)"
+como treina,modalidade_principal,737,5.0,corrida 38%; funcional/hiit 27%; caminhada 12%; forca 11%
+como treina,periodo_principal,737,5.0,noite 49%; manhã 48%; tarde 4%
+como treina,duracao_mediana_min,737,5.0,"mediana 40.90 (p5 31.80, p95 65.40)"
+como treina,pct_com_companhia,737,5.0,"mediana 0.00 (p5 0.00, p95 0.08)"
+como treina,relogio_conectado,0,0.0,nenhum 62%; garmin 20%; apple_watch 19%
+como treina,pct_treinos_relogio,737,5.0,"mediana 0.00 (p5 0.00, p95 0.94)"
+rede,seguidores,0,0.0,"mediana 1.00 (p5 0.00, p95 4.00)"
+rede,seguindo,0,0.0,"mediana 1.00 (p5 0.00, p95 5.00)"
+"contrato (gatilho, fora do K-Means)",plano,0,0.0,anual 57%; mensal 43%
+"contrato (gatilho, fora do K-Means)",dias_ate_renovacao,6275,42.5,"mediana 173.00 (p5 18.00, p95 350.00)"
+"contrato (gatilho, fora do K-Means)",renov_desligada,0,0.0,"mediana 0.00 (p5 0.00, p95 1.00)"
