@@ -92,7 +92,7 @@ mensal (−7,7 a −0,6) passa da regra e não é marcado.
 
 | Segmento | Quando | O que os dados apoiam |
 | --- | --- | --- |
-| Rua · constante | mensal: todo mês · anual: 60 dias antes | Mensal: cupom. Anual: nada sólido; manter o produto |
+| Rua · constante | mensal: todo mês · anual: 60 dias antes | Mensal: cupom. Anual: nada sólido (só o desafio, com efeito frágil); manter o produto |
 | Vídeo · constante | mensal: todo mês · anual: 60 dias antes | Mensal: cupom ou desafio. Anual: investigar por que um terço não renova |
 | Chegando | primeiras semanas | Mensal: cupom ou desafio. Anual: desafio. Meta realista no começo |
 | Rua · quase parou | assim que começa a desacelerar, bem antes da renovação | Na janela de 60 dias, 3 em cada 4 já desligaram. Nenhuma oferta teve efeito, e não há evidência de que contatar atrapalhou. Testar retomada mais cedo, com controle |
