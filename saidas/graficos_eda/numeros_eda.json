@@ -1,0 +1,174 @@
+{
+ "assinantes": 14753,
+ "idade_mediana": 47.0,
+ "idade_vazia": 897,
+ "sexo_pct": {
+  "F": 49.8,
+  "M": 45.4,
+  "NaN": 4.7
+ },
+ "regiao_pct": {
+  "Sudeste": 67.7,
+  "Sul": 15.4,
+  "Nordeste": 8.8,
+  "Centro-Oeste": 8.2
+ },
+ "uf_sp_pct": 49.1,
+ "aquisicao_pct": {
+  "organico": 31.4,
+  "influenciador": 16.9,
+  "meta_ads": 16.4,
+  "indicacao": 15.1,
+  "google_ads": 10.4,
+  "parceria_corporativa": 9.8
+ },
+ "loja_pct": 70.2,
+ "meses_casa_mediana": 8.7,
+ "meses_casa_p95": 54.2,
+ "objetivo_pct": {
+  "vazio": 30.1,
+  "saude": 20.6,
+  "evento_com_data": 16.4,
+  "social": 10.7,
+  "outro": 8.8,
+  "estetica": 7.6,
+  "performance": 5.8
+ },
+ "nivel_pct": {
+  "intermediario": 40.3,
+  "iniciante": 36.2,
+  "avancado": 16.5,
+  "NaN": 7.0
+ },
+ "treinos_mes_mediana": 7.67,
+ "treinos_mes_p95": 20.3,
+ "sem_treino": 737,
+ "modalidade_pct": {
+  "corrida": 36.4,
+  "funcional/hiit": 25.2,
+  "caminhada": 11.5,
+  "forca": 10.6,
+  "pedal": 9.3,
+  "NaN": 5.0,
+  "yoga": 1.9
+ },
+ "periodo_pct": {
+  "noite": 46.2,
+  "manhã": 45.2,
+  "NaN": 5.0,
+  "tarde": 3.6
+ },
+ "relogio_pct": {
+  "nenhum": 61.8,
+  "garmin": 19.5,
+  "apple_watch": 18.7
+ },
+ "anual_pct": 57.5,
+ "renov_desligada": 2250,
+ "assimetria": {
+  "treinos_mes · original": 1.02,
+  "treinos_mes · raiz quadrada": -0.08,
+  "treinos_mes · log(1 + x)": -0.72,
+  "meses_casa · original": 2.13,
+  "meses_casa · raiz quadrada": 0.9,
+  "meses_casa · log(1 + x)": -0.13
+ },
+ "entradas_por_trimestre_ativos": {
+  "2020Q3": 39,
+  "2020Q4": 150,
+  "2021Q1": 150,
+  "2021Q2": 122,
+  "2021Q3": 100,
+  "2021Q4": 96,
+  "2022Q1": 83,
+  "2022Q2": 79,
+  "2022Q3": 77,
+  "2022Q4": 80,
+  "2023Q1": 74,
+  "2023Q2": 96,
+  "2023Q3": 76,
+  "2023Q4": 86,
+  "2024Q1": 77,
+  "2024Q2": 77,
+  "2024Q3": 472,
+  "2024Q4": 735,
+  "2025Q1": 1098,
+  "2025Q2": 818,
+  "2025Q3": 977,
+  "2025Q4": 1632,
+  "2026Q1": 2398,
+  "2026Q2": 2124,
+  "2026Q3": 3037
+ },
+ "entradas_por_trimestre_todos": {
+  "2020Q3": 83,
+  "2020Q4": 324,
+  "2021Q1": 363,
+  "2021Q2": 331,
+  "2021Q3": 319,
+  "2021Q4": 353,
+  "2022Q1": 319,
+  "2022Q2": 338,
+  "2022Q3": 319,
+  "2022Q4": 332,
+  "2023Q1": 362,
+  "2023Q2": 364,
+  "2023Q3": 362,
+  "2023Q4": 341,
+  "2024Q1": 346,
+  "2024Q2": 344,
+  "2024Q3": 2489,
+  "2024Q4": 2649,
+  "2025Q1": 3739,
+  "2025Q2": 2705,
+  "2025Q3": 2949,
+  "2025Q4": 2900,
+  "2026Q1": 3911,
+  "2026Q2": 2893,
+  "2026Q3": 3208
+ },
+ "ar_livre_ate20_pct": 31.8,
+ "ar_livre_60mais_pct": 57.9,
+ "sem_treino_por_plano": {
+  "anual": 734,
+  "mensal": 3
+ },
+ "duracao_p99": 107.9,
+ "duracao_max": 514.8,
+ "companhia_nunca_pct": 92.3,
+ "seguidores_zero_pct": 25.5,
+ "corr": {
+  "treinos_x_dias_ativos": 0.99,
+  "seguidores_x_seguindo": 0.79,
+  "ar_livre_x_duracao": 0.32,
+  "meses_casa_x_seguidores": 0.39,
+  "treinos_x_dias_pretendidos": 0.41
+ },
+ "treinos_mes_mediana_plano": {
+  "anual": 6.67,
+  "mensal": 9.0
+ },
+ "meses_casa_mediana_plano": {
+  "anual": 10.7,
+  "mensal": 6.7
+ },
+ "menos_de_2_treinos_pct_plano": {
+  "anual": 27.9,
+  "mensal": 3.7
+ },
+ "treinos_mes_mediana_plano_4mais": {
+  "anual": 10.0,
+  "mensal": 9.7
+ },
+ "dias_meta_x_real": {
+  "1": 4.7,
+  "2": 5.7,
+  "3": 7.3,
+  "4": 9.3,
+  "5": 12.3,
+  "6": 15.3,
+  "7": 20.0
+ },
+ "treina_menos_que_declarou_pct": 87.0,
+ "relogio_mais_metade_pct": 90.4
+}

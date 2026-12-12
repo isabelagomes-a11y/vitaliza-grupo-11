@@ -1,48 +1,41 @@
-"""Dados e textos comuns ao relatório e ao mini deck da semana 5."""
-import csv
+"""Caminhos, identificação do grupo e formatação comuns ao relatório e à apresentação da entrega final."""
 import json
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-G = RAIZ / "saidas" / "graficos"
-PNG = G / "png"
-ENTREGA = RAIZ / "saidas" / "entrega_semana5"
+SAIDAS = RAIZ / "saidas"
+ENTREGA = SAIDAS / "entrega_final"
+NUMEROS = ENTREGA / "numeros_entrega.json"
+GRAFICOS = {"eda": SAIDAS / "graficos_eda", "seg": SAIDAS / "graficos_segmentacao", "car": SAIDAS / "graficos_caracterizacao"}
 
-GRUPO = "Grupo 10"
+# identificação única do grupo (pedido do Prof. Fabio): G10 no AdaLove. O repositório se chama
+# vitaliza-grupo-11 por um nome antigo; ele é citado só como endereço, nunca como nome do grupo.
+GRUPO = "G10"
 INTEGRANTES = ["Igor Moreira", "Isabela Gomes", "Lucas Murta", "Roberto Fernandes Fortes Neto"]
 REPO = "github.com/isabelagomes-a11y/vitaliza-grupo-11"
+DATA = "dezembro de 2026"
 
 
 def carregar():
-    """numeros.json (build_eda), kmeans.json (build_kmeans), entrega.json (entrega/dados) e a conferência."""
-    n = json.loads((G / "numeros.json").read_text(encoding="utf-8"))
-    k = json.loads((G / "kmeans.json").read_text(encoding="utf-8"))
-    d = json.loads((G / "entrega.json").read_text(encoding="utf-8"))
-    with open(RAIZ / "saidas" / "conferencia_enunciado.csv", encoding="utf-8") as f:
-        conf = list(csv.DictReader(f))
-    n["seg"] = {s["segmento"]: s for s in n["segmentos"]}
-    n["cam"] = {(c["segmento"], c["camada"]): c for c in n["camadas"]}
-    n["acao"] = {(p["segmento"], p["camada"]): p["acao"] for p in n["priorizacao"]}
-    return n, k, d, conf
+    return json.loads(NUMEROS.read_text(encoding="utf-8"))
+
+
+def png(chave, nome):
+    """Caminho do PNG de um gráfico gerado pelos notebooks (eda, seg ou car)."""
+    return GRAFICOS[chave] / f"{nome}.png"
 
 
 def br(v, casas=1):
     return f"{v:,.{casas}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def inteiro(v):
+    return f"{int(round(v)):,}".replace(",", ".")
+
+
 def sinal(v, casas=1):
     """Efeito com sinal explícito: +6,2 ou −6,6 (sinal de menos tipográfico)."""
     return ("+" if v > 0 else "−" if v < 0 else "") + br(abs(v), casas)
-
-
-def numero_br(texto):
-    """Número de um CSV ('8540.0', '8.1') no padrão brasileiro ('8.540', '8,1')."""
-    v = float(texto)
-    return inteiro(v) if v == int(v) else br(v)
-
-
-def inteiro(v):
-    return f"{int(round(v)):,}".replace(",", ".")
 
 
 def n_decisoes():

@@ -1,7 +1,12 @@
-"""Gera e executa notebooks/eda.ipynb (EDA da semana 5).
+r"""Gera e executa notebooks/eda.ipynb: a exploração dos assinantes de 30/09/2026 (frente B).
 
-Rodar a partir da raiz do repositório:  .venv/bin/python src/build_eda.py
-Saídas: gráficos SVG e numeros.json em saidas/graficos/.
+Descreve quem são os assinantes e prepara as variáveis do K-Means. Não usa a saída nem o valor:
+nenhum gráfico aqui mostra taxa de churn (correção da semana 5, 3.2). A leitura de saída da semana 5
+está em src/build_leitura_saida_semana5.py.
+
+Rodar a partir da raiz do repositório: .venv/bin/python src/build_eda.py
+(Windows: .venv\Scripts\python src\build_eda.py). Saídas: notebooks/eda.ipynb executado, gráficos SVG
+e PNG em saidas/graficos_eda/ e os números citados no texto em saidas/graficos_eda/numeros_eda.json.
 """
 import os
 
@@ -13,271 +18,456 @@ md = lambda s: cells.append(nbf.v4.new_markdown_cell(s.strip()))
 code = lambda s: cells.append(nbf.v4.new_code_cell(s.strip()))
 
 md("""
-# Vitaliza · EDA (semana 5)
+# Vitaliza · Quem são os assinantes (exploração, entrega final)
 
-Carrega, limpa e visualiza o data room; mostra padrões e correlações com o churn; sustenta a segmentação
-e gera todos os gráficos do relatório e do mini deck.
+**Pergunta:** quem são os 14.753 assinantes pagantes da Vitaliza em 30/09/2026, e quais variáveis
+descrevem bem as diferenças entre eles para formar os segmentos com o K-Means?
 
-**Base:** assinaturas pagas ativas no fim de 31/07/2026. **Rótulo:** saiu até 29/09/2026 (60 dias).
-Decisões do grupo de 07/11: anual com pouco uso não é contatado; idade e sexo não entram como variável nem gatilho.
+**Base:** `base_descritiva` (`src/vitaliza/base_descritiva.py`), uma linha por pagante ativo no fim de
+30/09/2026. Como ela foi montada está em `docs/preparacao.md`; cada escolha de limpeza está no `decisoes.md`.
+
+**O que não está aqui, de propósito:** a saída e o valor. Nenhum gráfico deste notebook mostra taxa de
+churn. Eles entram depois dos segmentos, como leitura de cada grupo (frente D).
+
+Seções: 1 · o retrato da base · 2 · as candidatas ao K-Means · 3 · cruzamentos descritivos ·
+4 · o que levar para o K-Means.
 """)
 
 code("""
 import json, sys, warnings
 from pathlib import Path
 warnings.filterwarnings("ignore")
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 sys.path.insert(0, str(Path.cwd().parent / "src"))
 import numpy as np, pandas as pd
-import matplotlib; matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from sklearn.metrics import roc_auc_score
-from vitaliza.base import *
-from vitaliza.features import *
-from vitaliza.segmentos import *
+import matplotlib, matplotlib.pyplot as plt
+from IPython.display import Markdown, display
+from vitaliza.base import load_eventos, load_assinaturas, spells
+from vitaliza.features import load_all
+from vitaliza.base_descritiva import base_descritiva, GRUPOS
 from vitaliza.config import SAIDAS
-OUT = G = SAIDAS / "graficos"; G.mkdir(parents=True, exist_ok=True)
-N = {}  # números usados no relatório
+G = SAIDAS / "graficos_eda"; G.mkdir(parents=True, exist_ok=True)
+N = {}  # números citados no texto e no docs/exploracao.md
 
-INK, INK2, MUTED, GRID, AXIS = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
-MENSAL, ANUAL, ANDROID, IOS = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6"
-CRIT, GOOD, WARN, CTX = "#d03b3b", "#0ca30c", "#fab219", "#c3c2b7"
-SEG = {"A": ANUAL, "B": MENSAL, "C": "#1baf7a", "D": "#eda100"}
-plt.rcParams.update({"font.family": ["Helvetica Neue", "Helvetica", "Arial"], "font.size": 9, "text.color": INK,
-    "axes.edgecolor": AXIS, "axes.labelcolor": INK2, "xtick.color": MUTED, "ytick.color": MUTED,
-    "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": .6,
-    "axes.axisbelow": True, "figure.facecolor": "none", "axes.facecolor": "none", "lines.linewidth": 2, "svg.fonttype": "none"})
+# paleta de referência (skill dataviz): texto, grade, série única, plano e contexto
+TXT, TXT2, GRADE, EIXO = "#191919", "#666666", "#e6e6e6", "#bdbdbd"
+S1, S2, CTX = "#257de0", "#f47230", "#b5b5b5"   # série única / anual / vazio-contexto
+PLANO = {"mensal": S1, "anual": S2}
+plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": 9, "text.color": TXT,
+    "axes.edgecolor": EIXO, "axes.labelcolor": TXT2, "xtick.color": TXT2, "ytick.color": TXT2,
+    "axes.titlesize": 9.5, "axes.titleweight": "bold", "axes.titlelocation": "left",
+    "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRADE,
+    "grid.linewidth": .6, "axes.axisbelow": True, "figure.dpi": 110, "svg.fonttype": "none"})
 br = lambda v, d=1: f"{v:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
-pctfmt = lambda ax, axis="y": (ax.yaxis if axis == "y" else ax.xaxis).set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.0f}%"))
-def save(fig, nome): fig.savefig(G / f"{nome}.svg", bbox_inches="tight", transparent=True); plt.close(fig)
+NOMES = {"organico": "orgânico", "influenciador": "influenciador", "meta_ads": "Meta Ads", "indicacao": "indicação",
+         "google_ads": "Google Ads", "parceria_corporativa": "parceria corporativa", "app_store": "App Store",
+         "google_play": "Google Play", "web_cartao": "site · cartão", "web_pix": "site · Pix",
+         "saude": "saúde", "evento_com_data": "evento com data", "social": "social", "estetica": "estética",
+         "performance": "performance", "outro": "outro", "vazio": "sem objetivo útil",
+         "intermediario": "intermediário", "iniciante": "iniciante", "avancado": "avançado",
+         "forca": "força", "funcional/hiit": "funcional/HIIT", "apple_watch": "Apple Watch", "garmin": "Garmin",
+         "nenhum": "sem relógio", "F": "feminino", "M": "masculino"}
+nome = lambda v: NOMES.get(v, v)
+
+def salvar(fig, arq):
+    fig.savefig(G / f"{arq}.svg", bbox_inches="tight"); fig.savefig(G / f"{arq}.png", bbox_inches="tight", dpi=160)
+    plt.show()
+
+def barras(ax, s, titulo, vazio="não informado", ordem=None, cor=S1, como_vazio=(), cores=None):
+    \"\"\"Participação de cada categoria (%), de cima para baixo: da maior para a menor, ou na `ordem` dada.
+    O vazio (e os valores em `como_vazio`) vai por último, em cinza. `cores` dá uma cor por categoria.\"\"\"
+    p = s.replace({v: np.nan for v in como_vazio}).fillna("__vazio__").value_counts(normalize=True) * 100
+    if ordem is not None:
+        p = p.reindex([o for o in ordem if o in p.index] + [i for i in p.index if i not in ordem]).iloc[::-1]
+        p = pd.concat([p[p.index == "__vazio__"], p[p.index != "__vazio__"]])
+    else:
+        p = p.drop("__vazio__", errors="ignore").sort_values().pipe(lambda x: pd.concat([p[p.index == "__vazio__"], x]))
+    rot = [vazio if i == "__vazio__" else nome(i) for i in p.index]
+    cores = [CTX if i == "__vazio__" else (cores or {}).get(i, cor) for i in p.index]
+    ax.barh(rot, p.values, color=cores, height=.62)
+    for y, v in enumerate(p.values):
+        ax.text(v + p.max() * .02, y, f"{br(v, 0)}%", va="center", fontsize=8, color=TXT2)
+    ax.set_xlim(0, p.max() * 1.18); ax.grid(axis="y", visible=False); ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False); ax.set_title(titulo); ax.tick_params(axis="y", length=0)
+
+def hist(ax, s, titulo, xlabel, bins=40, cor=S1, mediana=True):
+    s = s.dropna()
+    ax.hist(s, bins=bins, color=cor, edgecolor="white", linewidth=.4)
+    if mediana:
+        m = s.median(); ax.axvline(m, color=TXT, lw=1, ls="--")
+        ax.text(m, ax.get_ylim()[1] * .97, f" mediana {br(m)}", fontsize=8, va="top", color=TXT)
+    ax.set_title(titulo); ax.set_xlabel(xlabel); ax.set_ylabel("assinantes"); ax.grid(axis="x", visible=False)
 """)
 
-md("## 1 · Carga, limpeza e conciliação")
+md("## 0 · A base")
 code("""
 e = load_eventos(); a = load_assinaturas(); sp = spells(e, a); X = load_all()
-pg_raw = pd.read_csv(D + "pagamentos.csv", dtype=str)
-N["cobrancas_duplicadas"] = int(pg_raw.duplicated(["user_id", "data_hora", "valor", "status", "tentativa"]).sum())
-N["eventos_utc"] = float(e.data_hora.str.endswith("Z").mean())
-ch = churn_mensal(sp, pd.date_range("2025-01-01", "2026-09-01", freq="MS"))
-conc = pd.DataFrame({
-    "enunciado": ["14.753", "8.540", "1.154 · 8,1%", "14.319", "5,6% · 6,6%"],
-    "reconstruído": [f"{len(ativos_em(sp, CORTE)):,}".replace(",", "."), f"{ch.ativos_inicio[0]:,}".replace(",", "."),
-                     f"{ch.set_index('mes').loc['2026-04','perdas']:,} · {br(ch.set_index('mes').loc['2026-04','churn']*100)}%".replace(",", ".", 1),
-                     f"{ch.set_index('mes').loc['2026-09','ativos_inicio']:,}".replace(",", "."),
-                     f"{br(ch[ch.mes<'2026'].churn.mean()*100)}% · {br(ch[ch.mes>='2026'].churn.mean()*100)}%"]},
-    index=["Ativos em 30/09/2026", "Ativos no início de jan/2025", "Abril/2026: perdas · churn", "Ativos no início de set/2026", "Churn médio 2025 · jan–set/2026"])
-print(N); conc
+b = base_descritiva(sp, e, a, X)
+assert len(b) == 14753 and not {"y", "valor_mes"} & set(b.columns)
+N["assinantes"] = len(b)
+for grupo, cols in GRUPOS.items():
+    print(f"{grupo}: {', '.join(cols)}")
+""")
+
+md("""
+## 1 · O retrato da base
+
+Um gráfico por grupo de variáveis, mostrando a distribuição de cada uma. É a referência para dizer,
+depois, se um segmento é diferente da média.
+""")
+
+md("### 1.1 Quem é")
+code("""
+fig, ax = plt.subplots(1, 3, figsize=(11, 3.1), gridspec_kw={"width_ratios": [1.5, 1, 1]})
+hist(ax[0], b.idade, "Idade: mediana de 47 anos, de 19 a 74", "idade (anos)", bins=28)
+ax[0].text(.99, .82, f"{br(b.idade.isna().sum(), 0)} sem idade válida\\n(vazio ou impossível)", transform=ax[0].transAxes,
+           ha="right", fontsize=7.5, color=TXT2)
+barras(ax[1], b.sexo, "Sexo: metade mulheres")
+barras(ax[2], b.regiao, "Região: dois terços no Sudeste")
+fig.tight_layout(); salvar(fig, "01_quem_e")
+N["idade_mediana"] = round(b.idade.median(), 1); N["idade_vazia"] = int(b.idade.isna().sum())
+N["sexo_pct"] = (b.sexo.value_counts(normalize=True, dropna=False) * 100).round(1).to_dict()
+N["regiao_pct"] = (b.regiao.value_counts(normalize=True) * 100).round(1).to_dict()
+N["uf_sp_pct"] = round(100 * b.uf.eq("SP").mean(), 1)
+""")
+md("""
+**Leitura.** A base é adulta (metade tem mais de 47 anos, e quase ninguém tem menos de 30), dividida por
+igual entre homens e mulheres e concentrada no Sudeste, com metade só em São Paulo. A idade não tem
+cauda nem extremos depois de tirar os 133 nascimentos-padrão (`docs/preparacao.md`, seção 2).
+""")
+
+md("### 1.2 Como chegou")
+code("""
+fig, ax = plt.subplots(1, 3, figsize=(11, 3.1), gridspec_kw={"width_ratios": [1, 1, 1.4]})
+barras(ax[0], b.canal_aquisicao, "Aquisição: 1 em cada 3 chegou sozinho")
+barras(ax[1], b.canal_cobranca, "Cobrança: 7 em cada 10 pagam pela loja")
+hist(ax[2], b.meses_casa, "Tempo de casa: metade tem menos de 9 meses", "meses como assinante", bins=36)
+fig.tight_layout(); salvar(fig, "02_como_chegou")
+N["aquisicao_pct"] = (b.canal_aquisicao.value_counts(normalize=True) * 100).round(1).to_dict()
+N["loja_pct"] = round(100 * b.canal_cobranca.isin(["app_store", "google_play"]).mean(), 1)
+N["meses_casa_mediana"] = round(b.meses_casa.median(), 1)
+N["meses_casa_p95"] = round(b.meses_casa.quantile(.95), 1)
+""")
+md("""
+**Leitura.** O orgânico é o maior canal, e os canais pagos e a indicação somam o resto em partes
+parecidas. O tempo de casa tem cauda longa: a maioria é recente, mas há assinantes desde o lançamento
+(5 a 6 anos). Essa assimetria pede uma transformação antes do K-Means (seção 2).
+""")
+
+md("### 1.3 O que declarou ao entrar")
+code("""
+fig, ax = plt.subplots(1, 3, figsize=(11, 3.1))
+barras(ax[0], b.objetivo, "Objetivo: saúde e evento com data lideram", vazio="sem objetivo útil", como_vazio=["vazio"])
+barras(ax[1], b.nivel, "Nível declarado", ordem=["iniciante", "intermediario", "avancado", "__vazio__"])
+d = b.dias_meta.map(lambda v: "não informado" if pd.isna(v) else f"{int(v)}")
+barras(ax[2], d.replace("não informado", np.nan), "Dias por semana que pretende treinar",
+       ordem=[str(i) for i in range(1, 8)] + ["__vazio__"])
+fig.tight_layout(); salvar(fig, "03_o_que_declarou")
+N["objetivo_pct"] = (b.objetivo.value_counts(normalize=True) * 100).round(1).to_dict()
+N["nivel_pct"] = (b.nivel.value_counts(normalize=True, dropna=False) * 100).round(1).to_dict()
+""")
+md("""
+**Leitura.** Três em cada dez escreveram algo que não diz o objetivo ("ok", "nada", vazio). Entre quem
+disse, saúde e um evento com data (prova, viagem, casamento) são os motivos mais comuns, à frente de
+estética e performance. A maioria se declara iniciante ou intermediária e pretende treinar 2 a 4 dias por
+semana.
+""")
+
+md("### 1.4 Como treina (julho a setembro, todas as origens)")
+code("""
+fig, ax = plt.subplots(2, 2, figsize=(11, 6))
+hist(ax[0, 0], b.treinos_mes, "Treinos por mês: mediana de 7,7, cauda até 50+", "treinos por mês (jul–set)", bins=45)
+barras(ax[0, 1], b.modalidade_principal, "Modalidade principal: corrida à frente", vazio="não treinou no período")
+barras(ax[1, 0], b.periodo_principal, "Horário: manhã ou noite, quase nunca à tarde", vazio="não treinou no período",
+       ordem=["manhã", "tarde", "noite", "__vazio__"])
+barras(ax[1, 1], b.relogio_conectado, "Relógio: 38% treinam com Garmin ou Apple Watch")
+fig.tight_layout(); salvar(fig, "04_como_treina")
+N["treinos_mes_mediana"] = round(b.treinos_mes.median(), 2); N["treinos_mes_p95"] = round(b.treinos_mes.quantile(.95), 1)
+N["sem_treino"] = int((b.treinou_no_periodo == 0).sum())
+N["modalidade_pct"] = (b.modalidade_principal.value_counts(normalize=True, dropna=False) * 100).round(1).to_dict()
+N["periodo_pct"] = (b.periodo_principal.value_counts(normalize=True, dropna=False) * 100).round(1).to_dict()
+N["relogio_pct"] = (b.relogio_conectado.value_counts(normalize=True) * 100).round(1).to_dict()
+""")
+md("""
+**Leitura.** Metade treina mais de 7 vezes por mês, perto de 2 por semana, e 5% não registraram nenhum
+treino em três meses. Corrida é a principal modalidade de quase 4 em cada 10, seguida de funcional/HIIT.
+O horário é bem marcado: quase todos treinam cedo ou à noite, o que combina com quem trabalha. Mais de
+um terço usa relógio, e a contagem desses treinos só está certa depois da recontagem da frente A.
+""")
+
+md("### 1.5 Contrato (fica fora do K-Means: serve de gatilho)")
+code("""
+fig, ax = plt.subplots(1, 2, figsize=(11, 2.9), gridspec_kw={"width_ratios": [1, 1.6]})
+barras(ax[0], b.plano, "Plano: 57% no anual", cores=PLANO)
+hist(ax[1], b.dias_ate_renovacao, "Anual: renovações espalhadas pelo ano", "dias até a renovação (só anual)",
+     bins=26, cor=S2)
+fig.tight_layout(); salvar(fig, "05_contrato")
+N["anual_pct"] = round(100 * b.plano.eq("anual").mean(), 1)
+N["renov_desligada"] = int(b.renov_desligada.sum())
+""")
+md("""
+**Leitura.** O plano e a data de renovação dizem *quando* agir, não *quem* é a pessoa. Por isso ficam
+fora da formação dos segmentos e voltam como gatilho na frente D (correção, 3.3 e 3.4). As renovações do
+anual estão espalhadas pelo ano, então todo mês há um grupo perto de renovar.
+""")
+
+md("""
+## 2 · As candidatas ao K-Means
+
+O K-Means agrupa por distância. Uma variável com cauda longa, muitos zeros ou que repete outra distorce os
+grupos. Aqui cada candidata é olhada antes: forma, assimetria, extremos e o que fazer com eles.
+""")
+
+md("### 2.1 Frequência e tempo de casa: qual transformação")
+code("""
+cand = {"treinos_mes": "treinos por mês (quem treinou)", "meses_casa": "meses de casa"}
+fig, ax = plt.subplots(2, 3, figsize=(11, 5.6))
+N["assimetria"] = {}
+for i, (c, rot) in enumerate(cand.items()):
+    # treinos: só quem treinou, porque os 737 sem treino ficam fora do K-Means (seção 2.2)
+    s = b.loc[b.treinou_no_periodo == 1, c] if c == "treinos_mes" else b[c]
+    for j, (tr, f) in enumerate([("original", lambda x: x), ("raiz quadrada", np.sqrt), ("log(1 + x)", np.log1p)]):
+        v = f(s); sk = v.skew(); N["assimetria"][f"{c} · {tr}"] = round(sk, 2)
+        ax[i, j].hist(v, bins=40, color=S1 if tr != "original" else CTX, edgecolor="white", linewidth=.4)
+        ax[i, j].set_title(f"{rot} · {tr}"); ax[i, j].grid(axis="x", visible=False)
+        ax[i, j].text(.98, .92, f"assimetria {br(sk, 2)}", transform=ax[i, j].transAxes, ha="right", fontsize=8,
+                      color=TXT, fontweight="bold" if abs(sk) == min(abs(f2(s).skew()) for f2 in (lambda x: x, np.sqrt, np.log1p)) else "normal")
+fig.suptitle("A raiz quadrada endireita a frequência; o log endireita o tempo de casa", x=.01, ha="left",
+             fontweight="bold", fontsize=10.5)
+fig.tight_layout(); salvar(fig, "06_transformacoes")
+ini_tri = (pd.Timestamp("2026-10-01") - pd.to_timedelta(b.meses_casa * 30.44, unit="D")).dt.to_period("Q").astype(str)
+N["entradas_por_trimestre_ativos"] = ini_tri.value_counts().sort_index().to_dict()
+N["assimetria"]
+""")
+
+md("""
+**Conferência do salto de 2024 (sugerida na revisão do PR #7).** O tempo de casa vem do início da
+assinatura no `assinaturas.csv`, não da reconstrução pelos eventos. Se o salto aparecer também nas
+entradas de **todos** os assinantes do arquivo, e não só dos ativos hoje, ele não é efeito da reconstrução.
+""")
+code("""
+todos = a.groupby("user_id").inicio.min().dt.to_period("Q").astype(str).value_counts().sort_index()
+ativos = pd.Series(N["entradas_por_trimestre_ativos"])
+N["entradas_por_trimestre_todos"] = todos.to_dict()
+pd.DataFrame({"todos os assinantes": todos, "ativos em 30/09": ativos}).fillna(0).astype(int).loc["2023Q1":"2025Q2"]
+""")
+md("""
+**Leitura.** A assimetria perto de zero indica uma distribuição equilibrada, sem cauda puxando a média.
+
+- **Treinos por mês**, só entre quem treinou (assimetria 1,02 no original): o log corrige demais e passa
+  a puxar para o outro lado (−0,72); a **raiz quadrada** deixa a distribuição simétrica (−0,08).
+  Proposta: raiz quadrada. Os 737 que não treinaram ficam fora desta conta porque ficam fora do K-Means.
+- **Meses de casa** (2,13 no original): o **log** deixa quase simétrica (−0,13). Proposta: log.
+- O log de meses de casa mostra uma queda brusca perto de 26 meses: a entrada de assinantes hoje ativos
+  sobe de cerca de 80 por trimestre até meados de 2024 para 472 no 3º trimestre de 2024. Coincide com o
+  crescimento descrito no enunciado e também com o início do log de eventos (01/07/2024). A conferência
+  logo abaixo mostra que o salto está no arquivo inteiro, não só nos ativos.
+
+Na semana 5, o log foi aplicado sem este gráfico (correção, 3.2).
+""")
+
+md("### 2.2 % ao ar livre: duas formas de treinar, e quem não treinou")
+code("""
+fig, ax = plt.subplots(1, 2, figsize=(11, 3.1), gridspec_kw={"width_ratios": [2.2, 1]})
+s = b.pct_ar_livre.dropna() * 100
+ax[0].hist(s, bins=20, color=S1, edgecolor="white", linewidth=.4)
+ax[0].set_title("% dos treinos ao ar livre: um grupo de vídeo e outro de rua")
+ax[0].set_xlabel("% dos treinos de jul–set que são corrida, caminhada ou pedal"); ax[0].set_ylabel("assinantes")
+ax[0].grid(axis="x", visible=False)
+ate20 = (s <= 20).mean() * 100; de60 = (s >= 60).mean() * 100
+topo = ax[0].get_ylim()[1]; ax[0].set_ylim(0, topo * 1.18)
+ax[0].text(15, topo * 1.08, f"{br(ate20, 0)}% treinam até 20% ao ar livre", ha="center", fontsize=8)
+ax[0].text(80, topo * 1.08, f"{br(de60, 0)}% treinam 60% ou mais ao ar livre", ha="center", fontsize=8)
+t = b.assign(g=np.where(b.treinou_no_periodo == 0, "não treinou", "treinou")).groupby(["plano", "g"]).size().unstack(fill_value=0)
+ax[1].bar(t.index, t["não treinou"], color=[PLANO[p] for p in t.index], width=.55); ax[1].set_ylim(0, t["não treinou"].max() * 1.15)
+for x, v in enumerate(t["não treinou"]):
+    ax[1].text(x, v + 10, br(v, 0), ha="center", fontsize=8.5)
+ax[1].set_title("Não treinou em jul–set: quase só anual"); ax[1].set_ylabel("assinantes"); ax[1].grid(axis="x", visible=False)
+fig.tight_layout(); salvar(fig, "07_ar_livre_e_sem_treino")
+N["ar_livre_ate20_pct"] = round(ate20, 1); N["ar_livre_60mais_pct"] = round(de60, 1)
+N["sem_treino_por_plano"] = t["não treinou"].to_dict()
+""")
+md("""
+**Leitura.** O % ao ar livre não tem um meio: cerca de um terço treina quase só em vídeo (até 20% ao ar
+livre) e mais da metade treina quase só na rua (60% ou mais). É uma variável que separa bem dois jeitos
+de usar o app, uma boa candidata.
+
+Os 737 assinantes que não treinaram no período não têm % ao ar livre: o valor **não existe**, e não é
+zero. Na semana 5 eles recebiam 0% e caíam junto de quem treina só em vídeo (correção, 3.3). E eles são
+quase todos do anual: no mensal, quem para de treinar deixa de pagar. Proposta para a frente C: tratá-los
+como um grupo à parte, antes do K-Means.
+""")
+
+md("### 2.3 Duração, companhia, rede e relógio: extremos e excesso de zeros")
+code("""
+fig, ax = plt.subplots(1, 4, figsize=(12, 2.9))
+dm = b.duracao_mediana_min.dropna(); p99 = dm.quantile(.99)
+hist(ax[0], dm.clip(upper=p99), "Duração mediana do treino", "minutos (cortado no p99)", bins=30)
+ax[0].text(.98, .62, f"máx. {br(dm.max(), 0)} min\\np99 {br(p99, 0)} min", transform=ax[0].transAxes, ha="right", fontsize=7.5, color=TXT2)
+comp = pd.cut(b.pct_com_companhia.dropna() * 100, [-.1, 0, 10, 25, 100], labels=["nunca", "até 10%", "10–25%", "mais de 25%"])
+barras(ax[1], comp.astype(str), "Treina acompanhado", ordem=["nunca", "até 10%", "10–25%", "mais de 25%"])
+seg = b.seguidores.clip(upper=6).astype(int).astype(str).replace("6", "6+")
+barras(ax[2], seg, "Seguidores na rede", ordem=["0", "1", "2", "3", "4", "5", "6+"])
+rel = pd.cut(b.pct_treinos_relogio.dropna() * 100, [-.1, 0, 50, 100], labels=["0%", "até metade", "mais da metade"])
+barras(ax[3], rel.astype(str), "% dos treinos pelo relógio", ordem=["0%", "até metade", "mais da metade"])
+fig.tight_layout(); salvar(fig, "08_extremos_e_zeros")
+N["duracao_p99"] = round(p99, 1); N["duracao_max"] = round(dm.max(), 1)
+N["companhia_nunca_pct"] = round(100 * (b.pct_com_companhia.dropna() == 0).mean(), 1)
+N["seguidores_zero_pct"] = round(100 * (b.seguidores == 0).mean(), 1)
+""")
+md("""
+**Leitura.**
+
+- **Duração:** a maioria fica entre 30 e 65 minutos, mas há medianas de mais de 8 horas, provavelmente
+  um treino esquecido aberto. Se entrar no K-Means, precisa de corte nos extremos (p1 e p99).
+- **Companhia:** quase 9 em cada 10 nunca marcaram companhia. Com tantos zeros, a variável não separa
+  grupos; serve melhor para descrever.
+- **Rede:** um quarto não tem nenhum seguidor, e quase ninguém passa de 6. Pouca variação.
+- **Relógio:** 9 em cada 10 donos de relógio registram mais da metade dos treinos por ele, e ninguém
+  sem relógio tem treino de relógio. É praticamente a mesma informação de "tem relógio", uma variável
+  binária, que no K-Means tende a virar um grupo próprio.
+""")
+
+md("### 2.4 Quais variáveis repetem informação")
+code("""
+cols = {"treinos_mes": "treinos/mês", "dias_ativos_mes": "dias ativos/mês", "pct_ar_livre": "% ao ar livre",
+        "meses_casa": "meses de casa", "duracao_mediana_min": "duração mediana", "pct_com_companhia": "% com companhia",
+        "pct_treinos_relogio": "% pelo relógio", "seguidores": "seguidores", "seguindo": "seguindo",
+        "dias_meta": "dias pretendidos", "idade": "idade"}
+c = b[list(cols)].rename(columns=cols).corr("spearman")
+fig, ax = plt.subplots(figsize=(7.4, 6))
+cmap = matplotlib.colors.LinearSegmentedColormap.from_list("div", [S2, "#f2f2f2", S1])
+im = ax.imshow(c.values, cmap=cmap, vmin=-1, vmax=1)
+ax.set_xticks(range(len(c)), c.columns, rotation=45, ha="right"); ax.set_yticks(range(len(c)), c.index)
+for i in range(len(c)):
+    for j in range(len(c)):
+        v = c.values[i, j]
+        if i != j and abs(v) >= .3:
+            ax.text(j, i, br(v, 2), ha="center", va="center", fontsize=7.5, color="white" if abs(v) > .7 else TXT)
+ax.grid(False); ax.set_title("Treinos e dias ativos são a mesma informação; seguidores e seguindo também")
+fig.colorbar(im, ax=ax, shrink=.7, label="correlação de Spearman")
+fig.tight_layout(); salvar(fig, "09_correlacoes")
+N["corr"] = {"treinos_x_dias_ativos": round(c.loc["treinos/mês", "dias ativos/mês"], 2),
+             "seguidores_x_seguindo": round(c.loc["seguidores", "seguindo"], 2),
+             "ar_livre_x_duracao": round(c.loc["% ao ar livre", "duração mediana"], 2),
+             "meses_casa_x_seguidores": round(c.loc["meses de casa", "seguidores"], 2),
+             "treinos_x_dias_pretendidos": round(c.loc["treinos/mês", "dias pretendidos"], 2)}
+N["corr"]
+""")
+md("""
+**Leitura.** Só aparecem os números com correlação de 0,3 ou mais.
+
+- **Treinos/mês × dias ativos/mês (0,99):** são a mesma informação. Levar só uma (treinos/mês).
+- **Seguidores × seguindo (0,79):** também. Levar no máximo uma.
+- **% ao ar livre × duração (0,32):** treinos de rua são mais longos; relação moderada, as duas podem
+  entrar.
+- **Meses de casa × seguidores (0,39):** quem está há mais tempo construiu mais rede.
+- **Treinos/mês × dias pretendidos (0,41):** quem declarou mais dias, treina mais (seção 3).
+- A idade não se relaciona com nenhuma variável de comportamento.
+""")
+
+md("### 2.5 O plano dentro das variáveis de uso")
+code("""
+fig, ax = plt.subplots(1, 2, figsize=(11, 2.9))
+for p, cor in PLANO.items():
+    v = np.sqrt(b.loc[b.plano == p, "treinos_mes"])
+    ax[0].hist(v, bins=35, histtype="step", lw=2, color=cor, label=f"{p} (mediana {br(b.loc[b.plano == p, 'treinos_mes'].median())})")
+    w = np.log1p(b.loc[b.plano == p, "meses_casa"])
+    ax[1].hist(w, bins=35, histtype="step", lw=2, color=cor, label=f"{p} (mediana {br(b.loc[b.plano == p, 'meses_casa'].median())} meses)")
+ax[0].set_title("Treinos por mês (raiz): só o anual tem a cauda de quem quase não treina"); ax[0].set_xlabel("raiz de treinos por mês")
+ax[1].set_title("Meses de casa (log): o anual está há mais tempo"); ax[1].set_xlabel("log(1 + meses de casa)")
+for x in ax: x.legend(frameon=False, fontsize=8); x.set_ylabel("assinantes"); x.grid(axis="x", visible=False)
+fig.tight_layout(); salvar(fig, "10_plano")
+N["treinos_mes_mediana_plano"] = b.groupby("plano").treinos_mes.median().round(2).to_dict()
+N["meses_casa_mediana_plano"] = b.groupby("plano").meses_casa.median().round(1).to_dict()
+N["menos_de_2_treinos_pct_plano"] = (b.assign(x=b.treinos_mes < 2).groupby("plano").x.mean() * 100).round(1).to_dict()
+N["treinos_mes_mediana_plano_4mais"] = b[b.treinos_mes >= 4].groupby("plano").treinos_mes.median().round(1).to_dict()
+""")
+md("""
+**Leitura.** O plano muda a frequência só na ponta de baixo. Entre quem treina 4 vezes ou mais por mês,
+anual e mensal são iguais (mediana de 10 e 9,7). Mas 28% dos anuais treinam menos de 2 vezes por mês,
+contra 4% dos mensais: o mensal que para de treinar cancela, e o anual continua pagando até a renovação.
+O anual também está há mais tempo na casa (10,7 meses de mediana, contra 6,7).
+
+Para o K-Means, isso quer dizer duas coisas. O plano não precisa entrar como variável: a diferença de
+uso entre os planos já aparece na própria frequência. E um grupo de "pouco uso" vai sair quase todo
+anual, o que é real e não um efeito do plano. Na semana 5, o plano entrava como 0/1 e os dias até a
+renovação valiam zero no mensal, e os grupos saíram divididos exatamente por plano (correção, 3.3). Aqui
+ele fica de fora e serve para descrever cada grupo depois. A frente C confere que os grupos não se
+dividem só por plano.
+""")
+
+md("## 3 · Cruzamentos descritivos")
+code("""
+fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.4), gridspec_kw={"width_ratios": [1.35, 1]})
+t = (pd.crosstab(b.relogio_conectado, b.modalidade_principal, normalize="index") * 100)
+t = t[t.mean().sort_values(ascending=False).index]
+seq = matplotlib.colors.LinearSegmentedColormap.from_list("seq", ["#f2f6fc", S1])
+ax[0].imshow(t.values, cmap=seq, vmin=0, vmax=45, aspect="auto")
+ax[0].set_xticks(range(t.shape[1]), [nome(x) for x in t.columns]); ax[0].set_yticks(range(t.shape[0]), [nome(x) for x in t.index])
+for i in range(t.shape[0]):
+    for j in range(t.shape[1]):
+        ax[0].text(j, i, f"{br(t.values[i, j], 0)}%", ha="center", va="center", fontsize=8,
+                   color="white" if t.values[i, j] > 30 else TXT)
+ax[0].grid(False); ax[0].set_title("Com ou sem relógio, as modalidades são as mesmas")
+ax[0].tick_params(length=0)
+r = b.dropna(subset=["dias_meta"]).groupby("dias_meta").treinos_mes.agg(["median", lambda s: s.quantile(.25), lambda s: s.quantile(.75)])
+r.columns = ["med", "q1", "q3"]
+ax[1].fill_between(r.index, r.q1, r.q3, color=S1, alpha=.15, lw=0, label="metade do meio")
+ax[1].plot(r.index, r.med, color=S1, marker="o", ms=5, label="mediana real")
+ax[1].plot(r.index, r.index * 52 / 12, color=TXT2, ls="--", lw=1, label="o que declarou (dias × 4,3)")
+ax[1].set_xlabel("dias por semana que pretendia treinar"); ax[1].set_ylabel("treinos por mês (jul–set)")
+ax[1].set_title("Quem pretende treinar mais treina mais, mas abaixo do que declarou"); ax[1].legend(frameon=False, fontsize=8)
+fig.tight_layout(); salvar(fig, "11_cruzamentos")
+N["dias_meta_x_real"] = {int(k): round(v, 1) for k, v in r.med.items()}
+N["treina_menos_que_declarou_pct"] = round(100 * (b.treinos_mes < b.dias_meta * 52 / 12)[b.dias_meta.notna()].mean(), 1)
+N["relogio_mais_metade_pct"] = round(100 * (b.loc[b.relogio_conectado != "nenhum", "pct_treinos_relogio"] > .5).mean(), 1)
+""")
+md("""
+**Leitura.**
+
+- **Relógio × modalidade:** depois de unificar funcional e HIIT (o relógio grava HIIT como "funcional",
+  `decisoes.md`), quem usa relógio treina as mesmas modalidades de quem não usa. Antes da unificação,
+  parecia que quem tem relógio nunca fazia HIIT.
+- **Declarado × real:** a frequência pretendida ao entrar acompanha a frequência real, o que mostra que
+  o questionário diz algo sobre a pessoa. Mas 87% de quem respondeu treinam menos do que declararam
+  (número exato em `numeros_eda.json`), e a distância cresce
+  com a ambição: quem pretendia 7 dias por semana faz cerca de 20 treinos por mês, não 30. Só quem
+  pretendia 1 dia faz um pouco mais (4,7 treinos por mês, contra 4,3 declarados).
+""")
+
+md("""
+## 4 · O que levar para o K-Means (proposta para a frente C)
+
+| Variável | Entra? | Tratamento | Por quê |
+| --- | --- | --- | --- |
+| Treinos por mês | sim | raiz quadrada, padronizada | Mede quanto a pessoa usa; a raiz deixa a distribuição quase simétrica |
+| % ao ar livre | sim | padronizada | Separa dois jeitos de treinar (vídeo × rua) |
+| Meses de casa | sim | log, padronizada | Diferencia quem chegou agora de quem está há anos; o log tira a cauda |
+| Duração mediana | a testar | corte em p1–p99, padronizada | Diferencia treinos curtos e longos; tem extremos de horas |
+| Seguidores | a testar | log(1 + x), padronizada | Mede a vida social no app, mas varia pouco |
+| Dias ativos/mês | não | — | Repete treinos por mês (correlação 0,99) |
+| Seguindo | não | — | Repete seguidores (0,79) |
+| % com companhia | não, descreve | — | 9 em cada 10 com zero |
+| Relógio / % pelo relógio | não, descreve | — | Praticamente binária; viraria um grupo próprio |
+| Plano, dias até a renovação, renovação desligada | não, gatilho | — | Dizem quando agir, não quem é a pessoa |
+| Idade, sexo, região, aquisição, objetivo, nível | não, descrevem | — | Servem para descrever os grupos depois |
+
+**Quem não treinou no período (737, quase todos anuais):** fora do K-Means, como um grupo à parte. Para
+eles as variáveis de treino não existem.
+
+**Escala:** todas as que entrarem são padronizadas (média 0, desvio 1), para nenhuma dominar pela unidade.
+
+A frente C confirma ou muda esta proposta e registra a decisão no `decisoes.md`.
 """)
 
 code("""
-b = base_semana5(sp, e, a, X)
-N["base_n"] = len(b); N["base_saidas"] = int(b.y.sum()); N["base_churn"] = float(b.y.mean())
-print(f"Base: {len(b):,} assinantes no fim de 31/07; {b.y.sum():,} saíram até 29/09 ({b.y.mean():.1%})")
-""")
-
-md("## 2 · Churn mensal e por que subiu em 2026")
-code("""
-fig, ax = plt.subplots(figsize=(7.2, 2.4))
-cols = [CTX] * 12 + [INK2] * 9; cols[15] = CRIT
-ax.bar(range(len(ch)), ch.churn * 100, color=cols, width=.72)
-ax.axhline(5.6, color=MUTED, lw=1, ls=(0, (3, 2))); ax.text(-.4, 5.75, "média 2025: 5,6%", fontsize=8, color=INK2)
-ax.plot([11.6, 20.4], [6.6, 6.6], color=INK, lw=1, ls=(0, (3, 2))); ax.text(11.6, 8.9, "média 2026: 6,6% (tracejado)", fontsize=8)
-ax.text(15, ch.churn[15] * 100 + .15, "8,1%", ha="center", color=CRIT, fontsize=8, fontweight="bold")
-MES = {1:"jan",2:"fev",3:"mar",4:"abr",5:"mai",6:"jun",7:"jul",8:"ago",9:"set",10:"out",11:"nov",12:"dez"}
-ax.set_xticks(range(len(ch))); ax.set_xticklabels([f"{MES[int(m[5:])]}/{m[2:4]}" for m in ch.mes], rotation=90, fontsize=7.5)
-ax.set_ylim(0, 9.5); pctfmt(ax); ax.grid(axis="x", visible=False); save(fig, "01_churn_mensal")
-
-rows = []
-for m in pd.date_range("2025-01-01", "2026-09-01", freq="MS"):
-    t1 = m + pd.offsets.MonthBegin(1); at = ativos_em(sp, m)
-    rows.append(at.assign(l=at.fim.notna() & (at.fim < t1)).groupby("plano").l.agg(["mean", "size"]).stack().rename(m))
-cp = pd.DataFrame(rows); taxa = cp.xs("mean", axis=1, level=1); peso = cp.xs("size", axis=1, level=1); peso = peso.div(peso.sum(1), axis=0)
-c25, c26 = taxa.loc[:"2025-12"].mean(), taxa.loc["2026-01":].mean(); s25, s26 = peso.loc[:"2025-12"].mean(), peso.loc["2026-01":].mean()
-dec = {"mensal": s25["mensal"] * (c26["mensal"] - c25["mensal"]) * 100, "anual": s25["anual"] * (c26["anual"] - c25["anual"]) * 100,
-       "mix": ((s26 - s25) * c26).sum() * 100}
-pre, pos = taxa.loc["2025-09":"2026-02"].mean(), taxa.loc["2026-03":"2026-05"].mean()
-N["decomp"] = dec; N["did_preco"] = float(((pos["mensal"] - pre["mensal"]) - (pos["anual"] - pre["anual"])) * 100)
-N["pico_mensal_abr"] = float(taxa.loc["2026-04-01", "mensal"])
-steps = [("Churn\\n2025", 5.62, "b"), ("Mensais\\nsaindo mais", dec["mensal"], ""), ("Anuais\\nsaindo mais", dec["anual"], ""),
-         ("Mais anuais\\nna base", dec["mix"], ""), ("Churn\\n2026", 6.62, "b")]
-fig, ax = plt.subplots(figsize=(5.6, 2.5)); run = 0
-for i, (n, v, k) in enumerate(steps):
-    if k == "b":
-        ax.bar(i, v, color=INK2, width=.6); ax.text(i, v + .04, f"{br(v)}%", ha="center", fontsize=8.5, fontweight="bold"); run = v
-    else:
-        ax.bar(i, abs(v), bottom=run if v > 0 else run + v, color=CRIT if v > 0 else GOOD, width=.6)
-        ax.text(i, run + max(v, 0) + .04, f"{v:+.2f} pp".replace(".", ","), ha="center", fontsize=8.5); run += v
-ax.set_xticks(range(5)); ax.set_xticklabels([s[0] for s in steps], fontsize=8); ax.set_ylim(5, 7.1)
-ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.1f}%".replace(".", ","))); ax.grid(axis="x", visible=False)
-save(fig, "02_decomposicao")
-
-u = X["u"].set_index("user_id"); rows = []
-for m in pd.date_range("2026-01-01", "2026-09-01", freq="MS"):
-    t1 = m + pd.offsets.MonthBegin(1); at = ativos_em(sp, m).copy(); at["s"] = at.user_id.map(u.sistema)
-    rows.append(at.assign(l=at.fim.notna() & (at.fim < t1)).groupby("s").l.mean().rename(m))
-cs = pd.DataFrame(rows) * 100; N["android_gap_junjul"] = float((cs.android - cs.ios).loc["2026-06":"2026-07"].mean())
-fig, ax = plt.subplots(figsize=(5.6, 2.3)); x = np.arange(len(cs))
-ax.axvspan(3.5, 5.5, color=WARN, alpha=.18, lw=0); ax.text(4.5, 9.2, "GPS falhando\\nno Android", ha="center", fontsize=7.5, color=INK2)
-ax.plot(x, cs.android, color=ANDROID, marker="o", ms=3.5); ax.plot(x, cs.ios, color=IOS, marker="o", ms=3.5)
-ax.text(8.15, cs.android.iloc[-1] + .35, " Android", fontsize=8.5); ax.text(8.15, cs.ios.iloc[-1] - .35, " iOS", fontsize=8.5)
-ax.text(5.5, 6.3, "+2,4 pp", fontsize=8.5, color=CRIT, fontweight="bold", ha="center")
-ax.set_xticks(x); ax.set_xticklabels([MES[m.month] for m in cs.index], fontsize=8); pctfmt(ax); ax.set_ylim(3, 10.2); ax.set_xlim(-.4, 9.4)
-ax.grid(axis="x", visible=False); save(fig, "03_android_ios")
-N
-""")
-
-md("## 3 · O que separa quem sai")
-code("""
-# churn por plano e tempo de casa
-fx = pd.cut(np.floor(b.meses_casa), [-1, 1, 5, 11, 23, 1e9], labels=["0–1 mês", "2–5 meses", "6–11 meses", "12–23 meses", "24+ meses"])
-tc = b.groupby([fx, "plano"]).y.mean().unstack() * 100
-fig, ax = plt.subplots(figsize=(6.2, 2.6)); xx = np.arange(len(tc))
-for j, (pl, cor) in enumerate([("mensal", MENSAL), ("anual", ANUAL)]):
-    ax.bar(xx + (j - .5) * .38, tc[pl], width=.36, color=cor, label=pl)
-    for xi, v in zip(xx, tc[pl]): ax.text(xi + (j - .5) * .38, v + .4, f"{br(v)}%", ha="center", fontsize=7.5)
-ax.axhline(b.y.mean() * 100, color=MUTED, lw=1, ls=(0, (3, 2)))
-ax.set_xticks(xx); ax.set_xticklabels(tc.index, fontsize=8); pctfmt(ax); ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(5)); ax.legend(frameon=False, fontsize=8); ax.grid(axis="x", visible=False)
-ax.set_ylabel("saída em 60 dias"); save(fig, "04_plano_tempo_casa")
-N["tempo_casa"] = tc.round(1).to_dict()
-
-# churn por uso
-fu = pd.cut(b.treinos_mes, [-.1, 0, 2, 4, 8, 1e9], labels=["0", "até 2", "2–4", "4–8", "8+"])
-uu = b.groupby(fu).y.agg(["mean", "size"]); N["uso"] = (uu["mean"] * 100).round(1).to_dict()
-fig, ax = plt.subplots(figsize=(4.4, 2.4))
-ax.bar(range(len(uu)), uu["mean"] * 100, color=[CRIT] + [INK2] * 3 + [GOOD], width=.6)
-for i, v in enumerate(uu["mean"] * 100): ax.text(i, v + .4, f"{br(v)}%", ha="center", fontsize=8)
-ax.set_xticks(range(len(uu))); ax.set_xticklabels(uu.index); ax.set_xlabel("treinos por mês (mai–jul)"); pctfmt(ax); ax.grid(axis="x", visible=False)
-save(fig, "05_uso")
-
-# renovação desligada
-rd = b.groupby("renov_desligada").y.mean() * 100
-N["renov_desl_churn"] = float(rd[1]); N["renov_ligada_churn"] = float(rd[0]); N["renov_desl_share_saidas"] = float(b[b.y == 1].renov_desligada.mean())
-
-# AUC de cada variável sozinha
-f = snapshot(REF, sp, e, a, X); f = f.join(text_features(REF, f, X))
-f = f.join(b[["treinos_mes", "queda_uso", "meses_casa"]])
-cand = {"renovação desligada": "renov_desligada", "treinos/mês": "treinos_mes", "dias ativos (julho)": "dias_ativos_m1",
-        "sessões no app (julho)": "sessoes_app_m1", "dias desde o último treino": "dias_desde_treino", "queda de uso": "queda_uso",
-        "post de meta cumprida": "post_meta_cumprida", "plano mensal": "mensal", "tempo de casa": "meses_casa",
-        "chamado de GPS": "ticket_gps", "seguidores": "seguidores", "relógio conectado": "relogio", "Android": "android",
-        "idade": "idade", "mulher": "mulher"}
-auc = {}
-for nome, c in cand.items():
-    v = f[c].fillna(f[c].median()); s = roc_auc_score(f.y, v); auc[nome] = max(s, 1 - s)
-auc = pd.Series(auc).sort_values(); N["auc"] = auc.round(3).to_dict()
-fig, ax = plt.subplots(figsize=(5.6, 3.2))
-cor = [CTX if k in ("idade", "mulher") else (CRIT if k == "renovação desligada" else INK2) for k in auc.index]
-ax.barh(range(len(auc)), auc, color=cor, height=.6); ax.axvline(.5, color=MUTED, lw=1, ls=(0, (3, 2)))
-for i, v in enumerate(auc): ax.text(v + .003, i, br(v, 2), va="center", fontsize=7.5)
-ax.set_yticks(range(len(auc))); ax.set_yticklabels(auc.index, fontsize=8); ax.set_xlim(.45, .75); ax.tick_params(axis="y", length=0)
-ax.set_xlabel("AUC da variável sozinha (0,50 = acaso)"); ax.grid(axis="y", visible=False); save(fig, "06_auc_variaveis")
-auc.round(3)
-""")
-
-md("## 4 · Segmentos de momento + camada de comportamento, com sinais de texto")
-code("""
-order = ["A", "B", "C", "D"]
-sg = b.groupby("segmento").agg(n=("y", "size"), churn=("y", "mean"), saidas=("y", "sum"), valor=("valor_mes", "mean"),
-                               treinos=("treinos_mes", "mean"), meses=("meses_casa", "median"),
-                               renov_desl=("renov_desligada", "mean"), loja=("canal", lambda s: s.isin(["app_store", "google_play"]).mean()))
-sg["pct_saidas"] = sg.saidas / b.y.sum()
-sg["receita_risco_ano"] = b.assign(r=b.valor_mes * 12 * b.y).groupby("segmento").r.sum()
-sg["resto_churn"] = [b[b.segmento != s].y.mean() for s in sg.index]
-N["segmentos"] = sg.round(4).reset_index().to_dict("records")
-
-fig, ax = plt.subplots(figsize=(6.2, 2.5))
-ax.bar(range(4), sg.loc[order, "churn"] * 100, color=[SEG[s] for s in order], width=.6)
-for i, s in enumerate(order):
-    ax.text(i, sg.loc[s, "churn"] * 100 + 1, f"{br(sg.loc[s,'churn']*100)}%", ha="center", fontsize=9, fontweight="bold")
-    ax.text(i, sg.loc[s, "churn"] * 100 + 5.5, f"{sg.loc[s,'pct_saidas']:.0%} das saídas", ha="center", fontsize=7.5, color=INK2)
-ax.axhline(b.y.mean() * 100, color=MUTED, lw=1, ls=(0, (3, 2))); ax.text(3.45, b.y.mean() * 100 + .6, f"base {br(b.y.mean()*100)}%", fontsize=7.5, color=INK2, ha="right")
-ax.set_xticks(range(4)); ax.set_xticklabels([f"{s}\\n{sg.loc[s,'n']:,} pessoas".replace(",", ".") for s in order], fontsize=8)
-pctfmt(ax); ax.set_ylim(0, 58); ax.grid(axis="x", visible=False); save(fig, "07_segmentos")
-
-cam = b.groupby(["segmento", "camada"]).agg(n=("y", "size"), churn=("y", "mean"), valor=("valor_mes", "mean"), renov=("renov_desligada", "mean"))
-N["camadas"] = cam.round(4).reset_index().to_dict("records")
-fig, ax = plt.subplots(figsize=(6.6, 2.6)); labels = []; i = 0
-for s in order:
-    for c in cam.loc[s].index:
-        v = cam.loc[(s, c), "churn"] * 100
-        nc = (s in ("A", "D") and c == "pouco uso")
-        ax.bar(i, v, color=SEG[s], width=.7, alpha=.45 if nc else 1, hatch="///" if nc else None, edgecolor="white" if nc else None)
-        ax.text(i, v + 1, f"{br(v)}%", ha="center", fontsize=7.5); labels.append(f"{s} · {c}\\nn={cam.loc[(s,c),'n']:,}".replace(",", ".")); i += 1
-ax.set_xticks(range(i)); ax.set_xticklabels(labels, fontsize=7); pctfmt(ax); ax.set_ylim(0, 80); ax.grid(axis="x", visible=False)
-save(fig, "08_camadas")
-
-sig = b.groupby(["segmento", "meta_cumprida"]).y.mean().unstack() * 100
-sig2 = b.groupby(["segmento", "queda_uso"]).y.mean().unstack() * 100
-N["meta_cumprida"] = sig.round(1).to_dict(); N["queda_uso"] = sig2.round(1).to_dict()
-N["meta_share"] = b.groupby("segmento").meta_cumprida.mean().round(3).to_dict()
-fig, ax = plt.subplots(figsize=(5.6, 2.4)); xx = np.arange(3)
-for j, (k, lab, cor) in enumerate([(0, "não postou", CTX), (1, "postou \\"meta cumprida\\"", CRIT)]):
-    vals = sig.loc[["A", "B", "C"], k]; ax.bar(xx + (j - .5) * .38, vals, width=.36, color=cor, label=lab)
-    for xi, v in zip(xx, vals): ax.text(xi + (j - .5) * .38, v + 1, f"{br(v,0)}%", ha="center", fontsize=8)
-ax.set_xticks(xx); ax.set_xticklabels(["A", "B", "C"]); pctfmt(ax); ax.legend(frameon=False, fontsize=8); ax.set_ylim(0, 72); ax.grid(axis="x", visible=False)
-save(fig, "09_meta_cumprida")
-sg.loc[order].round(3)
-""")
-
-md("## 5 · Campanha de agosto por segmento (o que o sorteio mostra)")
-code("""
-T0 = pd.Timestamp("2026-08-10 10:00")
-bc = base_semana5(sp, e, a, X, ref=T0, fim=CORTE)
-camp = pd.read_csv(D + "campanha_ago26.csv", dtype=str).set_index("user_id").join(bc[["segmento", "camada", "plano"]], how="inner")
-spu = sp.sort_values("ini").drop_duplicates("user_id", keep="last").set_index("user_id")
-camp["saiu"] = (spu.fim.reindex(camp.index).notna() & (spu.fim.reindex(camp.index) < CORTE)).astype(int)
-ra = e[(e.evento == "renovacao_automatica_desligada") & (e.ts >= T0)].user_id.unique()
-camp["desligou"] = camp.index.isin(ra).astype(int)
-def efeito(d, y):
-    k = d[d.grupo == "controle"][y]; r = {}
-    for g in ["desafio", "cupom", "conteudo"]:
-        t = d[d.grupo == g][y]; dd = t.mean() - k.mean(); se = np.sqrt(t.var() / len(t) + k.var() / len(k))
-        r[g] = (dd * 100, (dd - 1.96 * se) * 100, (dd + 1.96 * se) * 100)
-    return r, k.mean() * 100
-grupos = [("B · saída", camp.segmento == "B", "saiu"), ("C · saída", camp.segmento == "C", "saiu"),
-          ("A · saída", camp.segmento == "A", "saiu"),
-          ("Anual pouco uso (A+D) · desligou", (camp.plano == "anual") & (camp.camada == "pouco uso"), "desligou")]
-res = {nome: efeito(camp[m], y) for nome, m, y in grupos}
-N["campanha"] = {k: {"efeitos": {g: [round(x, 2) for x in v] for g, v in r.items()}, "controle": round(c, 1)} for k, (r, c) in res.items()}
-fig, ax = plt.subplots(figsize=(6.8, 2.9)); yy = 0; ticks = []
-for nome, (r, _) in res.items():
-    for j, (g, gl) in enumerate([("desafio", "Desafio"), ("cupom", "Cupom"), ("conteudo", "Conteúdo")]):
-        d, lo, hi = r[g]; sig_ = hi < 0 or lo > 0; cor = (GOOD if d < 0 else CRIT) if sig_ else CTX; y = yy - j * .28
-        ax.plot([lo, hi], [y, y], color=cor, lw=2, solid_capstyle="round"); ax.scatter(d, y, s=30, color=cor, zorder=3, edgecolor="white")
-        ax.text(31, y, gl, fontsize=7, va="center", color=INK2)
-    ticks.append((yy - .28, nome)); yy -= 1.2
-ax.axvline(0, color=INK2, lw=1); ax.set_yticks([t[0] for t in ticks]); ax.set_yticklabels([t[1] for t in ticks], fontsize=8)
-ax.tick_params(axis="y", length=0); ax.set_xlim(-16, 35); ax.grid(axis="y", visible=False)
-ax.set_xlabel("efeito contra o controle (pp) · ← menos   mais →"); save(fig, "10_campanha")
-N["campanha"]
-""")
-
-md("## 6 · Priorização: valor × risco, com as decisões do grupo")
-code("""
-cam2 = cam.reset_index(); cam2["acao"] = [acao(s, c, 0) for s, c in zip(cam2.segmento, cam2.camada)]
-N["priorizacao"] = cam2.round(4).to_dict("records")
-fig, ax = plt.subplots(figsize=(6.4, 3.4))
-for r in cam2.itertuples():
-    nc = r.acao == "Não contatar"
-    ax.scatter(r.churn * 100, r.valor, s=r.n / 12, color=SEG[r.segmento], alpha=.35 if nc else .9, edgecolor=INK2 if nc else "white",
-               linewidth=1, linestyle="--" if nc else "-", zorder=3)
-    off = {("B", "ar livre"): (10, -3), ("B", "vídeo"): (-8, 12), ("C", "ar livre"): (-4, -16), ("C", "vídeo"): (-70, 12),
-           ("D", "ativo"): (8, 8), ("D", "pouco uso"): (8, -16), ("A", "ativo"): (8, -3), ("A", "pouco uso"): (-150, 10)}[(r.segmento, r.camada)]
-    ax.annotate(f"{r.segmento} · {r.camada}" + (" · não contatar" if nc else ""), (r.churn * 100, r.valor), xytext=off,
-                textcoords="offset points", fontsize=7.5, color=INK2 if nc else INK)
-ax.axvline(b.y.mean() * 100, color=MUTED, lw=1, ls=(0, (3, 2))); ax.axhline(b.valor_mes.mean(), color=MUTED, lw=1, ls=(0, (3, 2)))
-ax.set_xlabel("risco: saída em 60 dias"); ax.set_ylabel("valor: R$ líquidos por mês"); pctfmt(ax, "x"); ax.set_xlim(-4, 85); ax.set_ylim(18, 40)
-for x_, y_, t in [(0, 39, "Proteger"), (60, 39, "Priorizar"), (0, 18, "Manter"), (60, 18, "Monitorar")]:
-    ax.text(x_, y_, t, fontsize=8, color=MUTED, fontweight="bold")
-save(fig, "11_valor_risco")
-cam2
-""")
-
-code("""
-json.dump(N, open(OUT / "numeros.json", "w"), ensure_ascii=False, indent=1, default=float)
-print("ok:", sorted(p.name for p in G.glob("*.svg")))
+json.dump(N, open(G / "numeros_eda.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=float)
+print("gráficos:", sorted(p.name for p in G.glob("*.svg")))
 """)
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
-NotebookClient(nb, timeout=1800, kernel_name=os.environ.get("VITALIZA_KERNEL", "python3"), resources={"metadata": {"path": "notebooks"}}).execute()
+NotebookClient(nb, timeout=1800, kernel_name=os.environ.get("VITALIZA_KERNEL", "python3"),
+               resources={"metadata": {"path": "notebooks"}}).execute()
 nbf.write(nb, "notebooks/eda.ipynb")
-print("notebook ok")
+print("notebook ok: notebooks/eda.ipynb")
