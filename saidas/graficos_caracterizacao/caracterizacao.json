@@ -1,0 +1,650 @@
+{
+ "tamanho": {
+  "30/09": {
+   "Rua · constante": 4495,
+   "Vídeo · constante": 4655,
+   "Chegando": 2664,
+   "Rua · quase parou": 2202,
+   "Sem treino no trimestre": 737
+  },
+  "31/07": {
+   "Rua · constante": 4309,
+   "Vídeo · constante": 4479,
+   "Chegando": 2317,
+   "Rua · quase parou": 2169,
+   "Sem treino no trimestre": 758
+  }
+ },
+ "maior_diferenca_pp_por_variavel": {
+  "sexo": 1.0,
+  "região": 1.8,
+  "relógio": 2.5,
+  "cobrança": 2.8,
+  "nível declarado": 4.2,
+  "objetivo declarado": 4.8,
+  "aquisição": 10.5
+ },
+ "modalidade_pct": {
+  "Rua · constante": {
+   "caminhada": 18.8,
+   "corrida": 63.5,
+   "forca": 0.0,
+   "funcional/hiit": 0.0,
+   "não treinou": 0.0,
+   "pedal": 17.7,
+   "yoga": 0.0
+  },
+  "Vídeo · constante": {
+   "caminhada": 1.3,
+   "corrida": 0.0,
+   "forca": 26.8,
+   "funcional/hiit": 67.5,
+   "não treinou": 0.0,
+   "pedal": 0.0,
+   "yoga": 4.4
+  },
+  "Chegando": {
+   "caminhada": 13.7,
+   "corrida": 42.8,
+   "forca": 10.7,
+   "funcional/hiit": 20.1,
+   "não treinou": 0.0,
+   "pedal": 10.1,
+   "yoga": 2.5
+  },
+  "Rua · quase parou": {
+   "caminhada": 19.3,
+   "corrida": 62.6,
+   "forca": 1.7,
+   "funcional/hiit": 2.0,
+   "não treinou": 0.0,
+   "pedal": 13.7,
+   "yoga": 0.6
+  },
+  "Sem treino no trimestre": {
+   "caminhada": 0.0,
+   "corrida": 0.0,
+   "forca": 0.0,
+   "funcional/hiit": 0.0,
+   "não treinou": 100.0,
+   "pedal": 0.0,
+   "yoga": 0.0
+  }
+ },
+ "declaracoes_pp": {
+  "aquisição · influenciador": {
+   "Rua · constante": -1.6,
+   "Vídeo · constante": -2.0,
+   "Chegando": 10.5,
+   "Rua · quase parou": -4.7,
+   "Sem treino no trimestre": -1.4
+  },
+  "aquisição · orgânico": {
+   "Rua · constante": 0.6,
+   "Vídeo · constante": 0.8,
+   "Chegando": -3.3,
+   "Rua · quase parou": 1.6,
+   "Sem treino no trimestre": -1.4
+  },
+  "horário principal · manhã": {
+   "Rua · constante": -0.6,
+   "Vídeo · constante": 1.0,
+   "Chegando": 2.4,
+   "Rua · quase parou": 11.5,
+   "Sem treino no trimestre": NaN
+  },
+  "horário principal · noite": {
+   "Rua · constante": 5.3,
+   "Vídeo · constante": 4.1,
+   "Chegando": 2.0,
+   "Rua · quase parou": -6.5,
+   "Sem treino no trimestre": NaN
+  },
+  "objetivo declarado · evento com data": {
+   "Rua · constante": 0.1,
+   "Vídeo · constante": -4.8,
+   "Chegando": 2.7,
+   "Rua · quase parou": 4.8,
+   "Sem treino no trimestre": 5.8
+  },
+  "objetivo declarado · outro": {
+   "Rua · constante": -1.5,
+   "Vídeo · constante": 3.7,
+   "Chegando": -1.9,
+   "Rua · quase parou": -2.1,
+   "Sem treino no trimestre": -0.9
+  },
+  "objetivo declarado · performance": {
+   "Rua · constante": 2.7,
+   "Vídeo · constante": -3.3,
+   "Chegando": -1.1,
+   "Rua · quase parou": 2.6,
+   "Sem treino no trimestre": 0.7
+  },
+  "objetivo declarado · saúde": {
+   "Rua · constante": 0.5,
+   "Vídeo · constante": 3.8,
+   "Chegando": -2.6,
+   "Rua · quase parou": -4.3,
+   "Sem treino no trimestre": -4.4
+  }
+ },
+ "medianas": {
+  "Rua · constante": {
+   "idade": 46.97,
+   "dias por semana pretendidos": 4.0,
+   "treinos reais ÷ pretendidos": 0.77,
+   "duração mediana do treino (min)": 43.5,
+   "seguidores": 2.0,
+   "% que treinou acompanhado": 8.79,
+   "meses de casa": 11.01,
+   "treinos por mês": 12.0
+  },
+  "Vídeo · constante": {
+   "idade": 47.42,
+   "dias por semana pretendidos": 3.0,
+   "treinos reais ÷ pretendidos": 0.69,
+   "duração mediana do treino (min)": 39.35,
+   "seguidores": 2.0,
+   "% que treinou acompanhado": 7.67,
+   "meses de casa": 10.81,
+   "treinos por mês": 9.33
+  },
+  "Chegando": {
+   "idade": 46.41,
+   "dias por semana pretendidos": 3.0,
+   "treinos reais ÷ pretendidos": 0.35,
+   "duração mediana do treino (min)": 41.15,
+   "seguidores": 0.0,
+   "% que treinou acompanhado": 9.2,
+   "meses de casa": 1.18,
+   "treinos por mês": 4.67
+  },
+  "Rua · quase parou": {
+   "idade": 46.88,
+   "dias por semana pretendidos": 3.0,
+   "treinos reais ÷ pretendidos": 0.12,
+   "duração mediana do treino (min)": 44.6,
+   "seguidores": 2.0,
+   "% que treinou acompanhado": 3.91,
+   "meses de casa": 11.37,
+   "treinos por mês": 1.67
+  },
+  "Sem treino no trimestre": {
+   "idade": 46.9,
+   "dias por semana pretendidos": 3.0,
+   "treinos reais ÷ pretendidos": 0.0,
+   "duração mediana do treino (min)": NaN,
+   "seguidores": 2.0,
+   "% que treinou acompanhado": NaN,
+   "meses de casa": 15.74,
+   "treinos por mês": 0.0
+  },
+  "base": {
+   "idade": 46.99,
+   "dias por semana pretendidos": 3.0,
+   "treinos reais ÷ pretendidos": 0.59,
+   "duração mediana do treino (min)": 40.9,
+   "seguidores": 1.0,
+   "% que treinou acompanhado": 7.73,
+   "meses de casa": 8.67,
+   "treinos por mês": 7.67
+  }
+ },
+ "saida_60d_pct": {
+  "total": {
+   "Rua · constante": 7.5,
+   "Vídeo · constante": 8.8,
+   "Chegando": 11.3,
+   "Rua · quase parou": 15.9,
+   "Sem treino no trimestre": 19.0
+  },
+  "por_plano": {
+   "Rua · constante": {
+    "anual": 2.0,
+    "mensal": 13.9
+   },
+   "Vídeo · constante": {
+    "anual": 6.3,
+    "mensal": 11.8
+   },
+   "Chegando": {
+    "anual": 0.3,
+    "mensal": 19.3
+   },
+   "Rua · quase parou": {
+    "anual": 15.5,
+    "mensal": 18.0
+   },
+   "Sem treino no trimestre": {
+    "anual": 18.9,
+    "mensal": 28.6
+   }
+  },
+  "n_por_plano": {
+   "Rua · constante": {
+    "anual": 2312,
+    "mensal": 1997
+   },
+   "Vídeo · constante": {
+    "anual": 2441,
+    "mensal": 2038
+   },
+   "Chegando": {
+    "anual": 974,
+    "mensal": 1343
+   },
+   "Rua · quase parou": {
+    "anual": 1808,
+    "mensal": 361
+   },
+   "Sem treino no trimestre": {
+    "anual": 751,
+    "mensal": 7
+   }
+  },
+  "base": 10.5
+ },
+ "anual_saida_na_renovacao_pct": {
+  "Rua · constante": 14.0,
+  "Vídeo · constante": 37.7,
+  "Chegando": NaN,
+  "Rua · quase parou": 66.0,
+  "Sem treino no trimestre": 67.0
+ },
+ "anual_renovando_n": {
+  "Rua · constante": 328,
+  "Vídeo · constante": 409,
+  "Chegando": 0,
+  "Rua · quase parou": 424,
+  "Sem treino no trimestre": 209
+ },
+ "anual_saida_sem_renovar": 5,
+ "valor": {
+  "Rua · constante": {
+   "receita_mensal_30set": 127814.0,
+   "pct_receita": 31.2,
+   "receita_mensal_que_saiu_em_60d_desde_31jul": 10936.0,
+   "pct_da_receita_perdida": 24.9
+  },
+  "Vídeo · constante": {
+   "receita_mensal_30set": 131555.0,
+   "pct_receita": 32.1,
+   "receita_mensal_que_saiu_em_60d_desde_31jul": 12008.0,
+   "pct_da_receita_perdida": 27.4
+  },
+  "Chegando": {
+   "receita_mensal_30set": 80525.0,
+   "pct_receita": 19.6,
+   "receita_mensal_que_saiu_em_60d_desde_31jul": 9271.0,
+   "pct_da_receita_perdida": 21.1
+  },
+  "Rua · quase parou": {
+   "receita_mensal_30set": 53654.0,
+   "pct_receita": 13.1,
+   "receita_mensal_que_saiu_em_60d_desde_31jul": 8460.0,
+   "pct_da_receita_perdida": 19.3
+  },
+  "Sem treino no trimestre": {
+   "receita_mensal_30set": 16376.0,
+   "pct_receita": 4.0,
+   "receita_mensal_que_saiu_em_60d_desde_31jul": 3222.0,
+   "pct_da_receita_perdida": 7.3
+  }
+ },
+ "receita_mensal_total": 409925,
+ "receita_perdida_total": 43897,
+ "campanha": [
+  {
+   "tratamento": "desafio",
+   "efeito_pp": -1.9,
+   "ic_baixo": -6.1,
+   "ic_alto": 2.3,
+   "n_tratamento": 491,
+   "n_controle": 475,
+   "controle_pct": 13.7,
+   "segmento": "Rua · constante",
+   "plano": "mensal",
+   "medida": "saída",
+   "claro": false
+  },
+  {
+   "tratamento": "cupom",
+   "efeito_pp": -5.4,
+   "ic_baixo": -9.3,
+   "ic_alto": -1.4,
+   "n_tratamento": 494,
+   "n_controle": 475,
+   "controle_pct": 13.7,
+   "segmento": "Rua · constante",
+   "plano": "mensal",
+   "medida": "saída",
+   "claro": true
+  },
+  {
+   "tratamento": "conteudo",
+   "efeito_pp": -1.1,
+   "ic_baixo": -5.4,
+   "ic_alto": 3.2,
+   "n_tratamento": 484,
+   "n_controle": 475,
+   "controle_pct": 13.7,
+   "segmento": "Rua · constante",
+   "plano": "mensal",
+   "medida": "saída",
+   "claro": false
+  },
+  {
+   "tratamento": "desafio",
+   "efeito_pp": -2.9,
+   "ic_baixo": -5.6,
+   "ic_alto": -0.2,
+   "n_tratamento": 558,
+   "n_controle": 595,
+   "controle_pct": 7.2,
+   "segmento": "Rua · constante",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": true
+  },
+  {
+   "tratamento": "cupom",
+   "efeito_pp": 0.3,
+   "ic_baixo": -2.8,
+   "ic_alto": 3.3,
+   "n_tratamento": 561,
+   "n_controle": 595,
+   "controle_pct": 7.2,
+   "segmento": "Rua · constante",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": false
+  },
+  {
+   "tratamento": "conteudo",
+   "efeito_pp": 1.5,
+   "ic_baixo": -1.5,
+   "ic_alto": 4.6,
+   "n_tratamento": 593,
+   "n_controle": 595,
+   "controle_pct": 7.2,
+   "segmento": "Rua · constante",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": false
+  },
+  {
+   "tratamento": "desafio",
+   "efeito_pp": -4.1,
+   "ic_baixo": -7.7,
+   "ic_alto": -0.6,
+   "n_tratamento": 512,
+   "n_controle": 510,
+   "controle_pct": 11.6,
+   "segmento": "Vídeo · constante",
+   "plano": "mensal",
+   "medida": "saída",
+   "claro": true
+  },
+  {
+   "tratamento": "cupom",
+   "efeito_pp": -5.2,
+   "ic_baixo": -8.7,
+   "ic_alto": -1.6,
+   "n_tratamento": 470,
+   "n_controle": 510,
+   "controle_pct": 11.6,
+   "segmento": "Vídeo · constante",
+   "plano": "mensal",
+   "medida": "saída",
+   "claro": true
+  },
+  {
+   "tratamento": "conteudo",
+   "efeito_pp": 1.0,
+   "ic_baixo": -3.1,
+   "ic_alto": 5.0,
+   "n_tratamento": 495,
+   "n_controle": 510,
+   "controle_pct": 11.6,
+   "segmento": "Vídeo · constante",
+   "plano": "mensal",
+   "medida": "saída",
+   "claro": false
+  },
+  {
+   "tratamento": "desafio",
+   "efeito_pp": -0.7,
+   "ic_baixo": -2.9,
+   "ic_alto": 1.5,
+   "n_tratamento": 631,
+   "n_controle": 601,
+   "controle_pct": 4.5,
+   "segmento": "Vídeo · constante",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": false
+  },
+  {
+   "tratamento": "cupom",
+   "efeito_pp": 2.3,
+   "ic_baixo": -0.3,
+   "ic_alto": 5.0,
+   "n_tratamento": 573,
+   "n_controle": 601,
+   "controle_pct": 4.5,
+   "segmento": "Vídeo · constante",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": false
+  },
+  {
+   "tratamento": "conteudo",
+   "efeito_pp": 0.7,
+   "ic_baixo": -1.7,
+   "ic_alto": 3.1,
+   "n_tratamento": 622,
+   "n_controle": 601,
+   "controle_pct": 4.5,
+   "segmento": "Vídeo · constante",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": false
+  },
+  {
+   "tratamento": "desafio",
+   "efeito_pp": -5.9,
+   "ic_baixo": -11.8,
+   "ic_alto": -0.1,
+   "n_tratamento": 313,
+   "n_controle": 320,
+   "controle_pct": 20.0,
+   "segmento": "Chegando",
+   "plano": "mensal",
+   "medida": "saída",
+   "claro": true
+  },
+  {
+   "tratamento": "cupom",
+   "efeito_pp": -7.3,
+   "ic_baixo": -13.1,
+   "ic_alto": -1.6,
+   "n_tratamento": 308,
+   "n_controle": 320,
+   "controle_pct": 20.0,
+   "segmento": "Chegando",
+   "plano": "mensal",
+   "medida": "saída",
+   "claro": true
+  },
+  {
+   "tratamento": "conteudo",
+   "efeito_pp": -4.3,
+   "ic_baixo": -10.1,
+   "ic_alto": 1.5,
+   "n_tratamento": 344,
+   "n_controle": 320,
+   "controle_pct": 20.0,
+   "segmento": "Chegando",
+   "plano": "mensal",
+   "medida": "saída",
+   "claro": false
+  },
+  {
+   "tratamento": "desafio",
+   "efeito_pp": -7.6,
+   "ic_baixo": -12.4,
+   "ic_alto": -2.8,
+   "n_tratamento": 248,
+   "n_controle": 249,
+   "controle_pct": 12.0,
+   "segmento": "Chegando",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": true
+  },
+  {
+   "tratamento": "cupom",
+   "efeito_pp": 0.8,
+   "ic_baixo": -5.1,
+   "ic_alto": 6.6,
+   "n_tratamento": 242,
+   "n_controle": 249,
+   "controle_pct": 12.0,
+   "segmento": "Chegando",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": false
+  },
+  {
+   "tratamento": "conteudo",
+   "efeito_pp": -2.6,
+   "ic_baixo": -8.2,
+   "ic_alto": 2.9,
+   "n_tratamento": 234,
+   "n_controle": 249,
+   "controle_pct": 12.0,
+   "segmento": "Chegando",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": false
+  },
+  {
+   "tratamento": "desafio",
+   "efeito_pp": 1.7,
+   "ic_baixo": -1.4,
+   "ic_alto": 4.8,
+   "n_tratamento": 424,
+   "n_controle": 487,
+   "controle_pct": 5.1,
+   "segmento": "Rua · quase parou",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": false
+  },
+  {
+   "tratamento": "cupom",
+   "efeito_pp": 2.6,
+   "ic_baixo": -0.6,
+   "ic_alto": 5.7,
+   "n_tratamento": 441,
+   "n_controle": 487,
+   "controle_pct": 5.1,
+   "segmento": "Rua · quase parou",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": false
+  },
+  {
+   "tratamento": "conteudo",
+   "efeito_pp": 0.6,
+   "ic_baixo": -2.4,
+   "ic_alto": 3.5,
+   "n_tratamento": 422,
+   "n_controle": 487,
+   "controle_pct": 5.1,
+   "segmento": "Rua · quase parou",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": false
+  },
+  {
+   "tratamento": "desafio",
+   "efeito_pp": 18.3,
+   "ic_baixo": 11.1,
+   "ic_alto": 25.4,
+   "n_tratamento": 171,
+   "n_controle": 176,
+   "controle_pct": 5.1,
+   "segmento": "Sem treino no trimestre",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": true
+  },
+  {
+   "tratamento": "cupom",
+   "efeito_pp": 20.3,
+   "ic_baixo": 13.4,
+   "ic_alto": 27.1,
+   "n_tratamento": 201,
+   "n_controle": 176,
+   "controle_pct": 5.1,
+   "segmento": "Sem treino no trimestre",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": true
+  },
+  {
+   "tratamento": "conteudo",
+   "efeito_pp": 21.0,
+   "ic_baixo": 13.8,
+   "ic_alto": 28.1,
+   "n_tratamento": 184,
+   "n_controle": 176,
+   "controle_pct": 5.1,
+   "segmento": "Sem treino no trimestre",
+   "plano": "anual",
+   "medida": "desligou a renovação",
+   "claro": true
+  }
+ ],
+ "gatilho": {
+  "Rua · constante": {
+   "anuais": 2345,
+   "renovam até 29/11": 339,
+   "desses, já desligaram a renovação": 17,
+   "mensais": 2150
+  },
+  "Vídeo · constante": {
+   "anuais": 2515,
+   "renovam até 29/11": 447,
+   "desses, já desligaram a renovação": 118,
+   "mensais": 2140
+  },
+  "Chegando": {
+   "anuais": 1043,
+   "renovam até 29/11": 0,
+   "desses, já desligaram a renovação": 0,
+   "mensais": 1621
+  },
+  "Rua · quase parou": {
+   "anuais": 1841,
+   "renovam até 29/11": 406,
+   "desses, já desligaram a renovação": 303,
+   "mensais": 361
+  },
+  "Sem treino no trimestre": {
+   "anuais": 734,
+   "renovam até 29/11": 187,
+   "desses, já desligaram a renovação": 103,
+   "mensais": 3
+  }
+ },
+ "renov_desligada_pct": {
+  "Rua · constante": 3.5,
+  "Vídeo · constante": 10.8,
+  "Chegando": 6.3,
+  "Rua · quase parou": 53.2,
+  "Sem treino no trimestre": 34.5
+ }
+}
